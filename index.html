@@ -1,0 +1,3351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BeamDrop — Encrypted Peer-to-Peer File &amp; Video Transfer</title>
+    <meta
+      name="description"
+      content="Zero-limit encrypted peer-to-peer file, video, and folder transfer across mobile and desktop."
+    />
+    <meta property="og:title" content="BeamDrop — Encrypted Peer-to-Peer File &amp; Video Transfer" />
+    <meta
+      property="og:description"
+      content="Zero-limit encrypted peer-to-peer file, video, and folder transfer across mobile and desktop."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BeamDrop" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Cpath d='M20 34L32 22L44 34' stroke='%232563EB' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 23V43' stroke='%232563EB' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M18 48H46' stroke='%23F8FAFC' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*! BeamDrop Standalone Single-File Stylesheet (Tailwind CSS v4) */
+      @layer properties {
+        @supports (((-webkit-hyphens: none)) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+          *, :before, :after, ::backdrop {
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-translate-z: 0;
+            --tw-rotate-x: initial;
+            --tw-rotate-y: initial;
+            --tw-rotate-z: initial;
+            --tw-skew-x: initial;
+            --tw-skew-y: initial;
+            --tw-space-y-reverse: 0;
+            --tw-divide-y-reverse: 0;
+            --tw-border-style: solid;
+            --tw-leading: initial;
+            --tw-font-weight: initial;
+            --tw-tracking: initial;
+            --tw-ordinal: initial;
+            --tw-slashed-zero: initial;
+            --tw-numeric-figure: initial;
+            --tw-numeric-spacing: initial;
+            --tw-numeric-fraction: initial;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-color: initial;
+            --tw-shadow-alpha: 100%;
+            --tw-inset-shadow: 0 0 #0000;
+            --tw-inset-shadow-color: initial;
+            --tw-inset-shadow-alpha: 100%;
+            --tw-ring-color: initial;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-inset-ring-color: initial;
+            --tw-inset-ring-shadow: 0 0 #0000;
+            --tw-ring-inset: initial;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-outline-style: solid;
+            --tw-blur: initial;
+            --tw-brightness: initial;
+            --tw-contrast: initial;
+            --tw-grayscale: initial;
+            --tw-hue-rotate: initial;
+            --tw-invert: initial;
+            --tw-opacity: initial;
+            --tw-saturate: initial;
+            --tw-sepia: initial;
+            --tw-drop-shadow: initial;
+            --tw-drop-shadow-color: initial;
+            --tw-drop-shadow-alpha: 100%;
+            --tw-drop-shadow-size: initial;
+            --tw-backdrop-blur: initial;
+            --tw-backdrop-brightness: initial;
+            --tw-backdrop-contrast: initial;
+            --tw-backdrop-grayscale: initial;
+            --tw-backdrop-hue-rotate: initial;
+            --tw-backdrop-invert: initial;
+            --tw-backdrop-opacity: initial;
+            --tw-backdrop-saturate: initial;
+            --tw-backdrop-sepia: initial;
+            --tw-duration: initial;
+          }
+        }
+      }
+
+      @layer theme {
+        :root, :host {
+          --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+          --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+          --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+          --color-red-50: oklch(97.1% .013 17.38);
+          --color-red-100: oklch(93.6% .032 17.717);
+          --color-red-200: oklch(88.5% .062 18.334);
+          --color-red-600: oklch(57.7% .245 27.325);
+          --color-red-700: oklch(50.5% .213 27.518);
+          --color-red-800: oklch(44.4% .177 26.899);
+          --color-amber-50: oklch(98.7% .022 95.277);
+          --color-amber-300: oklch(87.9% .169 91.605);
+          --color-amber-500: oklch(76.9% .188 70.08);
+          --color-amber-600: oklch(66.6% .179 58.318);
+          --color-amber-700: oklch(55.5% .163 48.998);
+          --color-amber-900: oklch(41.4% .112 45.904);
+          --color-emerald-600: oklch(59.6% .145 163.225);
+          --color-emerald-700: oklch(50.8% .118 165.612);
+          --color-blue-50: oklch(97% .014 254.604);
+          --color-blue-300: oklch(80.9% .105 251.813);
+          --color-blue-500: oklch(62.3% .214 259.815);
+          --color-blue-600: oklch(54.6% .245 262.881);
+          --color-blue-700: oklch(48.8% .243 264.376);
+          --color-slate-50: oklch(98.4% .003 247.858);
+          --color-slate-100: oklch(96.8% .007 247.896);
+          --color-slate-200: oklch(92.9% .013 255.508);
+          --color-slate-300: oklch(86.9% .022 252.894);
+          --color-slate-400: oklch(70.4% .04 256.788);
+          --color-slate-500: oklch(55.4% .046 257.417);
+          --color-slate-600: oklch(44.6% .043 257.281);
+          --color-slate-700: oklch(37.2% .044 257.287);
+          --color-slate-800: oklch(27.9% .041 260.031);
+          --color-slate-900: oklch(20.8% .042 265.755);
+          --color-slate-950: oklch(12.9% .042 264.695);
+          --color-white: #fff;
+          --spacing: .25rem;
+          --container-md: 28rem;
+          --container-lg: 32rem;
+          --container-xl: 36rem;
+          --container-2xl: 42rem;
+          --container-6xl: 72rem;
+          --text-xs: .75rem;
+          --text-xs--line-height: calc(1 / .75);
+          --text-sm: .875rem;
+          --text-sm--line-height: calc(1.25 / .875);
+          --text-base: 1rem;
+          --text-base--line-height: calc(1.5 / 1);
+          --text-lg: 1.125rem;
+          --text-lg--line-height: calc(1.75 / 1.125);
+          --text-xl: 1.25rem;
+          --text-xl--line-height: calc(1.75 / 1.25);
+          --text-2xl: 1.5rem;
+          --text-2xl--line-height: calc(2 / 1.5);
+          --text-3xl: 1.875rem;
+          --text-3xl--line-height: calc(2.25 / 1.875);
+          --text-4xl: 2.25rem;
+          --text-4xl--line-height: calc(2.5 / 2.25);
+          --font-weight-normal: 400;
+          --font-weight-medium: 500;
+          --font-weight-semibold: 600;
+          --font-weight-bold: 700;
+          --font-weight-extrabold: 800;
+          --tracking-tight: -.025em;
+          --tracking-normal: 0em;
+          --tracking-wider: .05em;
+          --leading-relaxed: 1.625;
+          --radius-lg: .5rem;
+          --radius-xl: .75rem;
+          --radius-2xl: 1rem;
+          --blur-xs: 4px;
+          --blur-sm: 8px;
+          --default-transition-duration: .15s;
+          --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+          --default-font-family: var(--font-sans);
+          --default-mono-font-family: var(--font-mono);
+        }
+      }
+
+      @layer base {
+        *, :after, :before, ::backdrop { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+        ::file-selector-button { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; font: inherit; color: inherit; background-color: transparent; }
+        html { font-family: var(--font-sans); line-height: 1.5; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, h4 { font-family: var(--font-display); font-size: inherit; font-weight: inherit; }
+        a { color: inherit; text-decoration: inherit; }
+        b, strong { font-weight: bolder; }
+        code, kbd, samp, pre { font-family: var(--default-mono-font-family); font-size: 1em; }
+        ol, ul, menu { list-style: none; }
+        img, svg, video, canvas { vertical-align: middle; display: block; }
+        img { max-width: 100%; height: auto; }
+        button, input, select, textarea { font: inherit; color: inherit; background-color: transparent; border-radius: 0; }
+        button, input[type="button"], input[type="submit"] { appearance: button; }
+        [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+      }
+
+      @layer utilities {
+        .pointer-events-none { pointer-events: none; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .relative { position: relative; }
+        .sticky { position: sticky; }
+        .inset-0 { inset: 0; }
+        .top-0 { top: 0; }
+        .top-1\/2 { top: 50%; }
+        .bottom-4 { bottom: calc(var(--spacing) * 4); }
+        .left-3\.5 { left: calc(var(--spacing) * 3.5); }
+        .left-4 { left: calc(var(--spacing) * 4); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+        .mx-auto { margin-inline: auto; }
+        .mt-0\.5 { margin-top: calc(var(--spacing) * .5); }
+        .mt-1 { margin-top: var(--spacing); }
+        .mt-1\.5 { margin-top: calc(var(--spacing) * 1.5); }
+        .mt-2 { margin-top: calc(var(--spacing) * 2); }
+        .mt-2\.5 { margin-top: calc(var(--spacing) * 2.5); }
+        .mt-3 { margin-top: calc(var(--spacing) * 3); }
+        .mt-4 { margin-top: calc(var(--spacing) * 4); }
+        .mt-5 { margin-top: calc(var(--spacing) * 5); }
+        .mt-6 { margin-top: calc(var(--spacing) * 6); }
+        .mt-8 { margin-top: calc(var(--spacing) * 8); }
+        .mt-10 { margin-top: calc(var(--spacing) * 10); }
+        .mt-14 { margin-top: calc(var(--spacing) * 14); }
+        .mb-6 { margin-bottom: calc(var(--spacing) * 6); }
+        .mb-8 { margin-bottom: calc(var(--spacing) * 8); }
+        .block { display: block; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+        .inline-flex { display: inline-flex; }
+        .aspect-\[3\/4\] { aspect-ratio: 3 / 4; }
+        .h-2 { height: calc(var(--spacing) * 2); }
+        .h-3 { height: calc(var(--spacing) * 3); }
+        .h-3\.5 { height: calc(var(--spacing) * 3.5); }
+        .h-4 { height: calc(var(--spacing) * 4); }
+        .h-5 { height: calc(var(--spacing) * 5); }
+        .h-6 { height: calc(var(--spacing) * 6); }
+        .h-7 { height: calc(var(--spacing) * 7); }
+        .h-8 { height: calc(var(--spacing) * 8); }
+        .h-9 { height: calc(var(--spacing) * 9); }
+        .h-10 { height: calc(var(--spacing) * 10); }
+        .h-11 { height: calc(var(--spacing) * 11); }
+        .h-12 { height: calc(var(--spacing) * 12); }
+        .h-14 { height: calc(var(--spacing) * 14); }
+        .h-16 { height: calc(var(--spacing) * 16); }
+        .h-full { height: 100%; }
+        .max-h-\[90vh\] { max-height: 90vh; }
+        .max-h-\[420px\] { max-height: 420px; }
+        .min-h-\[36px\] { min-height: 36px; }
+        .min-h-\[40px\] { min-height: 40px; }
+        .min-h-\[44px\] { min-height: 44px; }
+        .min-h-screen { min-height: 100vh; }
+        .w-2 { width: calc(var(--spacing) * 2); }
+        .w-3 { width: calc(var(--spacing) * 3); }
+        .w-3\.5 { width: calc(var(--spacing) * 3.5); }
+        .w-4 { width: calc(var(--spacing) * 4); }
+        .w-5 { width: calc(var(--spacing) * 5); }
+        .w-6 { width: calc(var(--spacing) * 6); }
+        .w-7 { width: calc(var(--spacing) * 7); }
+        .w-8 { width: calc(var(--spacing) * 8); }
+        .w-9 { width: calc(var(--spacing) * 9); }
+        .w-10 { width: calc(var(--spacing) * 10); }
+        .w-11 { width: calc(var(--spacing) * 11); }
+        .w-12 { width: calc(var(--spacing) * 12); }
+        .w-14 { width: calc(var(--spacing) * 14); }
+        .w-16 { width: calc(var(--spacing) * 16); }
+        .w-full { width: 100%; }
+        .max-w-2xl { max-width: var(--container-2xl); }
+        .max-w-6xl { max-width: var(--container-6xl); }
+        .max-w-lg { max-width: var(--container-lg); }
+        .max-w-md { max-width: var(--container-md); }
+        .max-w-xl { max-width: var(--container-xl); }
+        .min-w-0 { min-width: 0; }
+        .flex-1 { flex: 1; }
+        .shrink-0 { flex-shrink: 0; }
+        .-translate-y-1\/2 { --tw-translate-y: calc(calc(1 / 2 * 100%) * -1); translate: var(--tw-translate-x, 0) var(--tw-translate-y); }
+        .cursor-pointer { cursor: pointer; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-baseline { align-items: baseline; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-1 { gap: var(--spacing); }
+        .gap-1\.5 { gap: calc(var(--spacing) * 1.5); }
+        .gap-2 { gap: calc(var(--spacing) * 2); }
+        .gap-2\.5 { gap: calc(var(--spacing) * 2.5); }
+        .gap-3 { gap: calc(var(--spacing) * 3); }
+        .gap-3\.5 { gap: calc(var(--spacing) * 3.5); }
+        .gap-4 { gap: calc(var(--spacing) * 4); }
+        .gap-6 { gap: calc(var(--spacing) * 6); }
+        .gap-8 { gap: calc(var(--spacing) * 8); }
+        :where(.space-y-1\.5 > :not(:last-child)) { margin-block-end: calc(var(--spacing) * 1.5); }
+        :where(.space-y-4 > :not(:last-child)) { margin-block-end: calc(var(--spacing) * 4); }
+        :where(.space-y-6 > :not(:last-child)) { margin-block-end: calc(var(--spacing) * 6); }
+        :where(.divide-y > :not(:last-child)) { border-bottom-style: solid; border-bottom-width: 1px; }
+        :where(.divide-slate-200 > :not(:last-child)) { border-color: var(--color-slate-200); }
+        .truncate { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .rounded { border-radius: .25rem; }
+        .rounded-2xl { border-radius: var(--radius-2xl); }
+        .rounded-full { border-radius: 9999px; }
+        .rounded-lg { border-radius: var(--radius-lg); }
+        .rounded-xl { border-radius: var(--radius-xl); }
+        .border { border-style: solid; border-width: 1px; }
+        .border-t { border-top-style: solid; border-top-width: 1px; }
+        .border-b { border-bottom-style: solid; border-bottom-width: 1px; }
+        .border-dashed { border-style: dashed; }
+        .border-amber-300 { border-color: var(--color-amber-300); }
+        .border-blue-300 { border-color: var(--color-blue-300); }
+        .border-blue-500 { border-color: var(--color-blue-500); }
+        .border-red-200 { border-color: var(--color-red-200); }
+        .border-slate-200 { border-color: var(--color-slate-200); }
+        .border-slate-300 { border-color: var(--color-slate-300); }
+        .bg-amber-50 { background-color: var(--color-amber-50); }
+        .bg-amber-500 { background-color: var(--color-amber-500); }
+        .bg-blue-50\/60 { background-color: #eff6ff99; }
+        .bg-blue-50\/70 { background-color: #eff6ffb3; }
+        .bg-blue-50\/80 { background-color: #eff6ffcc; }
+        .bg-blue-600 { background-color: var(--color-blue-600); }
+        .bg-emerald-600 { background-color: var(--color-emerald-600); }
+        .bg-red-50 { background-color: var(--color-red-50); }
+        .bg-red-600 { background-color: var(--color-red-600); }
+        .bg-slate-50 { background-color: var(--color-slate-50); }
+        .bg-slate-50\/50 { background-color: #f8fafc80; }
+        .bg-slate-50\/70 { background-color: #f8fafcb3; }
+        .bg-slate-100 { background-color: var(--color-slate-100); }
+        .bg-slate-400 { background-color: var(--color-slate-400); }
+        .bg-slate-900 { background-color: var(--color-slate-900); }
+        .bg-slate-950\/50 { background-color: #02061880; }
+        .bg-white { background-color: var(--color-white); }
+        .bg-white\/95 { background-color: #fffffff2; }
+        .object-cover { object-fit: cover; }
+        .object-top { object-position: top; }
+        .p-4 { padding: calc(var(--spacing) * 4); }
+        .p-5 { padding: calc(var(--spacing) * 5); }
+        .p-6 { padding: calc(var(--spacing) * 6); }
+        .px-3 { padding-inline: calc(var(--spacing) * 3); }
+        .px-3\.5 { padding-inline: calc(var(--spacing) * 3.5); }
+        .px-4 { padding-inline: calc(var(--spacing) * 4); }
+        .px-5 { padding-inline: calc(var(--spacing) * 5); }
+        .px-6 { padding-inline: calc(var(--spacing) * 6); }
+        .py-1\.5 { padding-block: calc(var(--spacing) * 1.5); }
+        .py-2 { padding-block: calc(var(--spacing) * 2); }
+        .py-2\.5 { padding-block: calc(var(--spacing) * 2.5); }
+        .py-3 { padding-block: calc(var(--spacing) * 3); }
+        .py-3\.5 { padding-block: calc(var(--spacing) * 3.5); }
+        .py-4 { padding-block: calc(var(--spacing) * 4); }
+        .py-5 { padding-block: calc(var(--spacing) * 5); }
+        .py-6 { padding-block: calc(var(--spacing) * 6); }
+        .py-8 { padding-block: calc(var(--spacing) * 8); }
+        .py-10 { padding-block: calc(var(--spacing) * 10); }
+        .pt-1 { padding-top: var(--spacing); }
+        .pt-4 { padding-top: calc(var(--spacing) * 4); }
+        .pt-5 { padding-top: calc(var(--spacing) * 5); }
+        .pt-10 { padding-top: calc(var(--spacing) * 10); }
+        .pr-3 { padding-right: calc(var(--spacing) * 3); }
+        .pb-8 { padding-bottom: calc(var(--spacing) * 8); }
+        .pl-10 { padding-left: calc(var(--spacing) * 10); }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-mono { font-family: var(--font-mono); }
+        .text-2xl { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); }
+        .text-3xl { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); }
+        .text-base { font-size: var(--text-base); line-height: var(--text-base--line-height); }
+        .text-lg { font-size: var(--text-lg); line-height: var(--text-lg--line-height); }
+        .text-sm { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+        .text-xl { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
+        .text-xs { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+        .leading-relaxed { line-height: var(--leading-relaxed); }
+        .font-bold { font-weight: var(--font-weight-bold); }
+        .font-extrabold { font-weight: var(--font-weight-extrabold); }
+        .font-medium { font-weight: var(--font-weight-medium); }
+        .font-semibold { font-weight: var(--font-weight-semibold); }
+        .tracking-tight { letter-spacing: var(--tracking-tight); }
+        .tracking-wider { letter-spacing: var(--tracking-wider); }
+        .text-balance { text-wrap: balance; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .text-amber-600 { color: var(--color-amber-600); }
+        .text-amber-700 { color: var(--color-amber-700); }
+        .text-amber-900 { color: var(--color-amber-900); }
+        .text-blue-600 { color: var(--color-blue-600); }
+        .text-emerald-600 { color: var(--color-emerald-600); }
+        .text-emerald-700 { color: var(--color-emerald-700); }
+        .text-red-600 { color: var(--color-red-600); }
+        .text-red-700 { color: var(--color-red-700); }
+        .text-red-800 { color: var(--color-red-800); }
+        .text-slate-400 { color: var(--color-slate-400); }
+        .text-slate-500 { color: var(--color-slate-500); }
+        .text-slate-600 { color: var(--color-slate-600); }
+        .text-slate-700 { color: var(--color-slate-700); }
+        .text-slate-800 { color: var(--color-slate-800); }
+        .text-slate-900 { color: var(--color-slate-900); }
+        .text-white { color: var(--color-white); }
+        .uppercase { text-transform: uppercase; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .underline-offset-2 { text-underline-offset: 2px; }
+        .underline-offset-4 { text-underline-offset: 4px; }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .shadow-sm { box-shadow: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a; }
+        .shadow-xl { box-shadow: 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a; }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(var(--blur-sm)); backdrop-filter: blur(var(--blur-sm)); }
+        .backdrop-blur-xs { -webkit-backdrop-filter: blur(var(--blur-xs)); backdrop-filter: blur(var(--blur-xs)); }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: var(--default-transition-timing-function); transition-duration: var(--default-transition-duration); }
+        .transition-\[width\] { transition-property: width; transition-timing-function: var(--default-transition-timing-function); transition-duration: var(--default-transition-duration); }
+        .duration-150 { transition-duration: .15s; }
+        .select-none { -webkit-user-select: none; user-select: none; }
+        .selection\:bg-blue-600::selection, .selection\:bg-blue-600 ::selection { background-color: var(--color-blue-600); }
+        .selection\:text-white::selection, .selection\:text-white ::selection { color: var(--color-white); }
+        .placeholder\:font-sans::placeholder { font-family: var(--font-sans); }
+        .placeholder\:font-normal::placeholder { font-weight: 400; }
+        .placeholder\:tracking-normal::placeholder { letter-spacing: 0em; }
+        .placeholder\:text-slate-400::placeholder { color: var(--color-slate-400); }
+        .placeholder\:normal-case::placeholder { text-transform: none; }
+
+        @media (hover: hover) {
+          .hover\:bg-blue-700:hover { background-color: var(--color-blue-700); }
+          .hover\:bg-red-100:hover { background-color: var(--color-red-100); }
+          .hover\:bg-slate-50:hover { background-color: var(--color-slate-50); }
+          .hover\:bg-slate-100:hover { background-color: var(--color-slate-100); }
+          .hover\:bg-slate-800:hover { background-color: var(--color-slate-800); }
+          .hover\:text-slate-700:hover { color: var(--color-slate-700); }
+          .hover\:text-slate-900:hover { color: var(--color-slate-900); }
+          .hover\:underline:hover { text-decoration-line: underline; }
+        }
+
+        .focus\:border-blue-600:focus { border-color: var(--color-blue-600); }
+        .focus\:bg-white:focus { background-color: var(--color-white); }
+        .focus\:outline-none:focus { outline: none; }
+        .focus-visible\:outline-2:focus-visible { outline-style: solid; outline-width: 2px; }
+        .focus-visible\:outline-offset-2:focus-visible { outline-offset: 2px; }
+        .focus-visible\:outline-blue-600:focus-visible { outline-color: var(--color-blue-600); }
+        .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+        .disabled\:opacity-45:disabled { opacity: .45; }
+        .disabled\:opacity-50:disabled { opacity: .5; }
+
+        @media (min-width: 40rem) {
+          .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          .sm\:p-6 { padding: calc(var(--spacing) * 6); }
+          .sm\:p-7 { padding: calc(var(--spacing) * 7); }
+          .sm\:p-8 { padding: calc(var(--spacing) * 8); }
+          .sm\:px-6 { padding-inline: calc(var(--spacing) * 6); }
+          .sm\:text-3xl { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); }
+          .sm\:text-4xl { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); }
+          .sm\:text-base { font-size: var(--text-base); line-height: var(--text-base--line-height); }
+        }
+
+        @media (min-width: 48rem) {
+          .md\:flex { display: flex; }
+          .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          .md\:flex-row { flex-direction: row; }
+          .md\:items-center { align-items: center; }
+          .md\:items-end { align-items: flex-end; }
+          .md\:justify-between { justify-content: space-between; }
+        }
+
+        @media (min-width: 64rem) {
+          .lg\:col-span-5 { grid-column: span 5 / span 5; }
+          .lg\:col-span-7 { grid-column: span 7 / span 7; }
+          .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+          .lg\:flex-row { flex-direction: row; }
+          .lg\:items-center { align-items: center; }
+          .lg\:justify-between { justify-content: space-between; }
+          .lg\:py-10 { padding-block: calc(var(--spacing) * 10); }
+          .lg\:py-12 { padding-block: calc(var(--spacing) * 12); }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, :before, :after {
+          transition-duration: .01ms !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
+      .pb-safe { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+    <!-- Top Bar Contract: strictly 3 zones separated by gap-8 -->
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+        <a
+          href="#workspace"
+          data-nav="transfer"
+          class="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+        >
+          BeamDrop
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Primary">
+          <a
+            id="nav-transfer"
+            href="#workspace"
+            data-nav="transfer"
+            class="text-slate-900 font-semibold hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Transfer
+          </a>
+          <a
+            href="#capabilities"
+            data-nav="transfer"
+            data-anchor="capabilities"
+            class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Capabilities
+          </a>
+          <a
+            href="#security"
+            data-nav="transfer"
+            data-anchor="security"
+            class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Encryption
+          </a>
+          <a
+            id="nav-creator"
+            href="#creator"
+            data-nav="creator"
+            class="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            Creator
+          </a>
+        </nav>
+
+        <div class="shrink-0">
+          <button
+            id="btn-open-get-app"
+            type="button"
+            class="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            Get App
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Transfer Page -->
+    <main id="workspace" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
+      <div class="flex flex-col gap-3 pb-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 class="max-w-2xl text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl text-balance">
+            Direct peer-to-peer transfers, zero limits
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+            Send 1-hour videos, photos, PDFs, APKs, and entire folders at original quality directly between mobile and desktop.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <span>Original Quality</span>
+          <span aria-hidden="true">·</span>
+          <span>End-to-End AES-256-GCM</span>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            data-nav="creator"
+            class="font-semibold text-blue-600 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+          >
+            About Creator
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Error Alert -->
+      <div
+        id="error-banner"
+        role="alert"
+        class="hidden mb-6 flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+      >
+        <span id="error-banner-text"></span>
+        <button
+          id="btn-dismiss-error"
+          type="button"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-100 cursor-pointer"
+          aria-label="Dismiss message"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <!-- Left Column: Rotating Key + Identity + Search -->
+        <div class="space-y-6 lg:col-span-5">
+          <!-- Your Device & Rotating Key Card -->
+          <section class="rounded-2xl border border-slate-200 bg-white">
+            <div class="border-b border-slate-200 px-6 py-5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-semibold text-slate-500">Your Rotating Transfer Key</span>
+                <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                  <span id="status-dot" class="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+                  <span id="status-text">Connecting to signaling relay...</span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div id="my-key-display" class="font-mono text-3xl font-bold tracking-wider text-slate-900 tabular-nums sm:text-4xl">
+                  --- ---
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    id="btn-copy-key"
+                    type="button"
+                    disabled
+                    class="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                    <span id="copy-key-label">Copy</span>
+                  </button>
+
+                  <button
+                    id="btn-rotate-key"
+                    type="button"
+                    disabled
+                    class="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                    title="Generate a new session key"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                      <path d="M21 3v5h-5" />
+                      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                      <path d="M8 16H3v5" />
+                    </svg>
+                    New Key
+                  </button>
+                </div>
+              </div>
+
+              <p class="mt-3 text-xs text-slate-500">
+                Your key rotates on every session. Share it with any phone or PC so they can find your name and device.
+              </p>
+            </div>
+
+            <!-- Editable Identity Form -->
+            <form id="profile-form" class="px-6 py-5 space-y-4">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="display-name-input" class="block text-xs font-semibold text-slate-700">Your Name</label>
+                  <input
+                    id="display-name-input"
+                    type="text"
+                    maxlength="40"
+                    placeholder="e.g. Fareed"
+                    class="mt-1.5 block min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="device-name-input" class="block text-xs font-semibold text-slate-700">Device Name</label>
+                  <input
+                    id="device-name-input"
+                    type="text"
+                    maxlength="48"
+                    placeholder="e.g. Galaxy S24 · Chrome"
+                    class="mt-1.5 block min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <label class="inline-flex min-h-[40px] items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                  <input id="auto-accept-checkbox" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-blue-600" />
+                  Auto-accept incoming connections
+                </label>
+
+                <button
+                  id="btn-save-profile"
+                  type="submit"
+                  class="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span id="profile-save-icon"></span>
+                  <span id="profile-save-label">Update Identity</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Search Peer by Key Card -->
+          <section class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="text-base font-bold text-slate-900">Find a Device by Key</h2>
+            <p class="mt-1 text-xs text-slate-500">
+              Enter the 6-character key shown on another phone or computer to connect directly.
+            </p>
+
+            <form id="search-form" class="mt-4 flex gap-2.5">
+              <div class="relative flex-1">
+                <svg
+                  class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="search-key-input"
+                  type="text"
+                  placeholder="e.g. K7M-4P9"
+                  maxlength="7"
+                  aria-label="Enter recipient key"
+                  class="block min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-3 font-mono text-sm font-semibold uppercase tracking-wider text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+                />
+              </div>
+              <button
+                id="btn-search-peer"
+                type="submit"
+                disabled
+                class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+
+            <div id="lookup-result" class="hidden mt-4 border-t border-slate-200 pt-4"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Incoming Request + Dropzone + Transfer Queue -->
+        <div class="space-y-6 lg:col-span-7">
+          <!-- Incoming Connection Request -->
+          <section
+            id="incoming-request-card"
+            role="region"
+            aria-label="Incoming connection request"
+            class="hidden rounded-2xl border border-blue-300 bg-blue-50/70 p-5"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p id="incoming-req-title" class="text-sm font-bold text-slate-900"></p>
+                  <p id="incoming-req-meta" class="text-xs text-slate-600"></p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button
+                  id="btn-decline-request"
+                  type="button"
+                  class="min-h-[44px] rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Decline
+                </button>
+                <button
+                  id="btn-accept-request"
+                  type="button"
+                  class="min-h-[44px] rounded-lg bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Accept &amp; Pair
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Transfer Surface -->
+          <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <!-- Paired Peer Bar -->
+            <div id="paired-peer-bar" class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-6 py-4"></div>
+
+            <!-- File & Folder Dropzone -->
+            <div id="dropzone-outer" class="p-6 transition-colors bg-slate-50/50">
+              <div
+                id="dropzone-inner"
+                class="flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-colors border-slate-200 bg-slate-50/70"
+              >
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" x2="12" y1="3" y2="15" />
+                  </svg>
+                </div>
+
+                <h3 id="dropzone-title" class="mt-4 text-base font-bold text-slate-900">
+                  Connect to a peer to begin streaming files
+                </h3>
+                <p class="mt-1 max-w-md text-xs text-slate-500">
+                  Supports full-length HD/4K videos, RAW photos, PDFs, APKs, and nested folders at original quality with zero file size caps.
+                </p>
+
+                <input id="file-picker-input" type="file" multiple class="hidden" />
+                <input id="folder-picker-input" type="file" multiple webkitdirectory directory class="hidden" />
+
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    id="btn-send-files"
+                    type="button"
+                    disabled
+                    class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" x2="12" y1="3" y2="15" />
+                    </svg>
+                    Send Files
+                  </button>
+
+                  <button
+                    id="btn-send-folder"
+                    type="button"
+                    disabled
+                    class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                      <path d="M12 10v6" />
+                      <path d="m9 13 3-3 3 3" />
+                    </svg>
+                    Send Folder
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-Time Transfer Queue -->
+            <div id="transfer-queue-container" class="border-t border-slate-200"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Capabilities Section -->
+      <section id="capabilities" class="mt-14 border-t border-slate-200 pt-10">
+        <div class="max-w-xl">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900">
+            Built for full-resolution media and multi-gigabyte folders
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Files stream directly between connected browsers over WebRTC DataChannels without touching cloud storage.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="text-sm font-bold text-slate-900">01. Long Videos Without Compression</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              1-hour+ 4K videos, RAW images, PDFs, and APK packages transfer bit-for-bit at original resolution using adaptive 64 KB chunk flow control.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="text-sm font-bold text-slate-900">02. Nested Folder Preservation</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Drag and drop whole directories or pick folders from your phone or computer. Directory trees stay intact and export as a zero-compression ZIP.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="text-sm font-bold text-slate-900">03. Disk-Backed Receiving</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Incoming multi-gigabyte streams write incrementally to browser Origin Private File System storage when supported so memory stays flat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section id="security" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-lg font-bold text-slate-900">Verified End-to-End Encryption</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Every session generates fresh ephemeral ECDH P-256 keys in your browser and derives a shared AES-256-GCM key over WebRTC DTLS. Both devices display an identical safety fingerprint so you can confirm zero interception, and your rotating transfer key expires the moment you refresh or rotate.
+            </p>
+          </div>
+          <div class="shrink-0 font-mono text-xs text-slate-500">
+            ECDH P-256 · AES-256-GCM · DTLS 1.3
+          </div>
+        </div>
+      </section>
+
+      <!-- Android App & APK Section -->
+      <section id="android-apk" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-start gap-4">
+            <div class="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+              <img
+                src="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+                alt="BeamDrop Android app logo"
+                referrerpolicy="no-referrer"
+                data-fallback="logo"
+                class="h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="max-w-xl">
+              <h2 class="text-lg font-bold text-slate-900">Android App &amp; APK Package</h2>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                Install BeamDrop straight onto your Android home screen via Chrome, or download the pre-configured Kotlin &amp; Gradle Android Studio project to build your signed <code class="font-mono text-xs text-slate-800">.apk</code> file.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              id="btn-banner-pwa-install"
+              type="button"
+              class="hidden inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </svg>
+              Install on Phone
+            </button>
+
+            <button
+              id="btn-download-apk-zip-banner"
+              type="button"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Download APK Source (.zip)
+            </button>
+
+            <button
+              id="btn-download-html-banner"
+              type="button"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m10 13-2 2 2 2" />
+                <path d="m14 17 2-2-2-2" />
+              </svg>
+              Single index.html
+            </button>
+
+            <a
+              href="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+              download="BeamDrop-Logo.jpg"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Logo
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Creator Page -->
+    <main id="creator-page" class="hidden">
+      <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
+        <div class="mb-8">
+          <button
+            type="button"
+            data-nav="transfer"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+            Back to File Transfer
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <!-- Left Column: Portrait & Lineage -->
+          <aside class="lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div class="aspect-[3/4] w-full overflow-hidden bg-slate-100">
+                <img
+                  src="/assets/aistudio/image_b2b971be.png"
+                  alt="Portrait of Muhammad Fareed Mustafai"
+                  referrerpolicy="no-referrer"
+                  data-fallback="portrait"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              <dl class="divide-y divide-slate-200 px-6 py-2">
+                <div class="flex items-baseline justify-between gap-4 py-3.5">
+                  <dt class="text-xs font-semibold text-slate-500">Creator Name</dt>
+                  <dd class="text-right text-sm font-bold text-slate-900">Muhammad Fareed Mustafai</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 py-3.5">
+                  <dt class="text-xs font-semibold text-slate-500">Father&apos;s Name</dt>
+                  <dd class="text-right text-sm font-semibold text-slate-800">Muhammad Irfan</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 py-3.5">
+                  <dt class="text-xs font-semibold text-slate-500">Grandfather&apos;s Name</dt>
+                  <dd class="text-right text-sm font-semibold text-slate-800">Muhammad Hanif</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Right Column: Biography & Dua -->
+          <div class="space-y-6 lg:col-span-7">
+            <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span>Creator Profile</span>
+                <span aria-hidden="true">·</span>
+                <span>Dars-e-Nizami Scholar</span>
+                <span aria-hidden="true">·</span>
+                <span>Built for the Pleasure of Allah</span>
+              </div>
+
+              <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl text-balance">
+                Muhammad Fareed Mustafai
+              </h1>
+
+              <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+                <p>
+                  Muhammad Fareed Mustafai is a remarkably kind, humble, and sincere individual. Masha&apos;Allah, he is currently pursuing the <strong class="font-semibold text-slate-900">Dars-e-Nizami (Aalim)</strong> course and, Insha&apos;Allah, will very soon complete his studies to become an Aalim. Following his graduation, he plans to begin the <strong class="font-semibold text-slate-900">Mufti</strong> specialization course and subsequently dedicate himself to <strong class="font-semibold text-slate-900">Tadrees</strong> (teaching and serving sacred knowledge).
+                </p>
+
+                <p>
+                  This platform was not created for any personal gain, profit, or self-interest. Rather, it has been built <strong class="font-semibold text-slate-900">purely for the pleasure of Allah</strong> and out of genuine care for the everyday difficulties people face. Recognizing that sharing a personal WhatsApp number everywhere is not always possible or comfortable—leaving many people unable to transfer important videos, documents, and folders—he designed this private, key-based peer-to-peer service so anyone can send and receive files freely without exposing their phone number.
+                </p>
+              </div>
+            </section>
+
+            <!-- Official App Emblem Row -->
+            <section class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+                  <img
+                    src="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+                    alt="BeamDrop official app logo"
+                    referrerpolicy="no-referrer"
+                    data-fallback="logo"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-sm font-bold text-slate-900">BeamDrop Official Emblem</h2>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    Dedicated to Muhammad Fareed Mustafai · Free for the Ummah
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+                download="BeamDrop-Logo.jpg"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                Download Logo
+              </a>
+            </section>
+
+            <!-- Path of Sacred Knowledge & Service -->
+            <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <p class="font-mono text-xs font-semibold text-blue-600">01.</p>
+                <h2 class="mt-2 text-sm font-bold text-slate-900">Dars-e-Nizami (Aalim)</h2>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Currently completing the Aalim curriculum, Insha&apos;Allah graduating very soon.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <p class="font-mono text-xs font-semibold text-blue-600">02.</p>
+                <h2 class="mt-2 text-sm font-bold text-slate-900">Mufti Course</h2>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Upcoming specialization in Islamic jurisprudence (Takhassus fil-Fiqh) after Aalim graduation.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <p class="font-mono text-xs font-semibold text-blue-600">03.</p>
+                <h2 class="mt-2 text-sm font-bold text-slate-900">Tadrees &amp; Service</h2>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Teaching Islamic sciences and building privacy-first tools purely to ease people&apos;s hardship.
+                </p>
+              </div>
+            </section>
+
+            <!-- Dua Request Card -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">A Humble Request for Dua</h2>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    Please remember <strong class="font-semibold text-slate-900">Muhammad Fareed Mustafai</strong> in your sincere prayers—that Allah accepts this humble effort, grants him <strong class="font-semibold text-slate-900">JazakAllahu Khayran</strong> (the best of rewards), and blesses his Aalim, Mufti, and Tadrees journey.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                  <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  </svg>
+                  <span>No phone number required · Private key pairing</span>
+                </div>
+
+                <button
+                  type="button"
+                  data-nav="transfer"
+                  class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Start File Transfer
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-14 border-t border-slate-200 bg-white pb-safe">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:px-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span>BeamDrop</span>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            data-nav="creator"
+            class="font-medium text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 cursor-pointer"
+          >
+            Created by Muhammad Fareed Mustafai
+          </button>
+        </div>
+        <span>Installable on Android, iOS &amp; Desktop</span>
+      </div>
+    </footer>
+
+    <!-- Get App / Android APK Modal -->
+    <div
+      id="get-app-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="install-guide-title"
+    >
+      <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+              <img
+                src="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+                alt="BeamDrop official app logo"
+                referrerpolicy="no-referrer"
+                data-fallback="logo"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <h3 id="install-guide-title" class="text-base font-bold text-slate-900">BeamDrop Mobile &amp; Android App</h3>
+              <p class="text-xs text-slate-500">Created by Muhammad Fareed Mustafai · com.fareedmustafai.beamdrop</p>
+              <a
+                href="/src/assets/images/beamdrop_app_logo_1796667680945.jpg"
+                download="BeamDrop-Logo.jpg"
+                class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline underline-offset-2"
+              >
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                Download App Logo
+              </a>
+            </div>
+          </div>
+
+          <button
+            id="btn-close-modal-x"
+            type="button"
+            class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            aria-label="Close app install dialog"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <svg class="h-4 w-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </svg>
+              <span>01. Instant Install on Phone</span>
+            </div>
+            <span id="modal-installed-badge" class="hidden text-xs font-semibold text-emerald-700">Installed</span>
+          </div>
+          <div id="modal-pwa-body" class="mt-3"></div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+          <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <svg class="h-4 w-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>02. Android Studio APK Source Project</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600">
+            Because a web browser cannot compile a signed Android <code class="font-mono text-slate-800">.apk</code> binary directly, download the complete pre-configured Kotlin &amp; Gradle Android project below and click <strong class="text-slate-900">Build APK(s)</strong> in Android Studio.
+          </p>
+
+          <button
+            id="btn-download-apk-zip-modal"
+            type="button"
+            class="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            Download Android APK Source (.zip)
+          </button>
+
+          <button
+            id="btn-download-html-modal"
+            type="button"
+            class="mt-2.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="m10 13-2 2 2 2" />
+              <path d="m14 17 2-2-2-2" />
+            </svg>
+            Download Single index.html
+          </button>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Zero storage caps · E2E encrypted
+          </span>
+          <button
+            id="btn-close-modal-footer"
+            type="button"
+            class="min-h-[40px] rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Indicator -->
+    <div
+      id="offline-indicator"
+      role="status"
+      class="hidden fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-900 shadow-sm"
+    >
+      <svg class="h-3.5 w-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h.01" />
+        <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+        <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+        <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+        <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+        <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+        <path d="m2 2 20 20" />
+      </svg>
+      <span>Offline — Reconnect to Wi-Fi or mobile data to pair devices</span>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =========================================================================
+        // 1. Constants, Text Helpers & Hosted Asset Fallbacks
+        // =========================================================================
+        const HOSTED_ORIGIN = 'https://ais-pre-3wdgoonp7jmdyjvqqdpd2a-994061866865.asia-east1.run.app';
+        const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const CHUNK_SIZE = 64 * 1024;
+        const BUFFER_HIGH_WATER = 2 * 1024 * 1024;
+        const BUFFER_LOW_WATER = 512 * 1024;
+        const RTC_CONFIG = {
+          iceCandidatePoolSize: 4,
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun.cloudflare.com:3478' },
+          ],
+        };
+
+        const textEncoder = new TextEncoder();
+        const textDecoder = new TextDecoder();
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function detectDeviceInfo() {
+          const ua = navigator.userAgent || '';
+          const lower = ua.toLowerCase();
+          let os = 'Computer';
+          let deviceType = 'desktop';
+
+          if (/android/.test(lower)) {
+            const m = ua.match(/Android [^;]+;\s*([^)]+?)\s*(?:Build|\))/i);
+            os = m && m[1] ? m[1].trim() : 'Android Phone';
+            deviceType = /mobile/.test(lower) ? 'mobile' : 'tablet';
+          } else if (/iphone/.test(lower)) {
+            os = 'iPhone';
+            deviceType = 'mobile';
+          } else if (/ipad/.test(lower) || (/macintosh/.test(lower) && navigator.maxTouchPoints > 1)) {
+            os = 'iPad';
+            deviceType = 'tablet';
+          } else if (/windows/.test(lower)) {
+            os = 'Windows PC';
+          } else if (/mac os x|macintosh/.test(lower)) {
+            os = 'Mac';
+          } else if (/linux/.test(lower)) {
+            os = 'Linux PC';
+          }
+
+          let browser = 'Browser';
+          if (/edg\//i.test(ua)) browser = 'Edge';
+          else if (/opr\//i.test(ua) || /opera/i.test(ua)) browser = 'Opera';
+          else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
+          else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
+          else if (/safari/i.test(ua)) browser = 'Safari';
+
+          return { deviceName: `${os} · ${browser}`, deviceType };
+        }
+
+        function formatBytes(bytes) {
+          if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+          const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+          const exp = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+          const value = bytes / 1024 ** exp;
+          return `${value >= 100 || exp === 0 ? value.toFixed(0) : value.toFixed(2)} ${units[exp]}`;
+        }
+
+        function formatSpeed(bps) {
+          if (!Number.isFinite(bps) || bps <= 0) return '0 MB/s';
+          if (bps < 1024 * 1024) return `${(bps / 1024).toFixed(0)} KB/s`;
+          return `${(bps / (1024 * 1024)).toFixed(1)} MB/s`;
+        }
+
+        function formatEta(seconds) {
+          if (seconds === null || !Number.isFinite(seconds) || seconds < 0) return '--';
+          if (seconds < 60) return `${Math.ceil(seconds)}s left`;
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          if (mins < 60) return `${mins}m ${String(secs).padStart(2, '0')}s left`;
+          const hrs = Math.floor(mins / 60);
+          return `${hrs}h ${mins % 60}m left`;
+        }
+
+        function normalizeKeyInput(raw) {
+          const cleaned = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+          return cleaned.length > 3 ? `${cleaned.slice(0, 3)}-${cleaned.slice(3)}` : cleaned;
+        }
+
+        function normalizeFullKey(raw) {
+          const cleaned = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (cleaned.length !== 6) return '';
+          return `${cleaned.slice(0, 3)}-${cleaned.slice(3, 6)}`;
+        }
+
+        function randomSessionKey() {
+          const bytes = new Uint8Array(6);
+          window.crypto.getRandomValues(bytes);
+          let out = '';
+          for (let i = 0; i < 6; i++) out += KEY_ALPHABET[bytes[i] % KEY_ALPHABET.length];
+          return `${out.slice(0, 3)}-${out.slice(3, 6)}`;
+        }
+
+        function deviceIconSvg(type, cls) {
+          if (type === 'mobile') {
+            return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>`;
+          }
+          if (type === 'tablet') {
+            return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>`;
+          }
+          return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>`;
+        }
+
+        function fileIconSvg(name, mimeType) {
+          const lower = (name || '').toLowerCase();
+          if ((mimeType || '').startsWith('video/') || /\.(mp4|mov|mkv|avi|webm|m4v)$/.test(lower)) {
+            return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>`;
+          }
+          if ((mimeType || '').startsWith('image/') || /\.(jpg|jpeg|png|webp|heic|gif|raw)$/.test(lower)) {
+            return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
+          }
+          if (lower.endsWith('.apk') || lower.endsWith('.ipa')) {
+            return deviceIconSvg('mobile', 'h-4 w-4');
+          }
+          if (/\.(zip|rar|7z|tar|gz)$/.test(lower)) {
+            return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v18"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="10" cy="20" r="2"/><path d="M10 7V6"/><path d="M10 12v-1"/><path d="M10 18v-2"/></svg>`;
+          }
+          if ((mimeType || '').includes('pdf') || /\.(pdf|doc|docx|txt|csv|xlsx|pptx)$/.test(lower)) {
+            return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
+          }
+          return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>`;
+        }
+
+        // Image fallback cascade (local path -> hosted origin -> inline SVG card)
+        document.querySelectorAll('img[data-fallback]').forEach((img) => {
+          img.dataset.attempt = '0';
+          img.addEventListener('error', () => {
+            const attempt = Number(img.dataset.attempt || '0');
+            const kind = img.dataset.fallback;
+            if (attempt === 0) {
+              img.dataset.attempt = '1';
+              img.src =
+                kind === 'portrait'
+                  ? `${HOSTED_ORIGIN}/assets/aistudio/image_b2b971be.png`
+                  : `${HOSTED_ORIGIN}/src/assets/images/beamdrop_app_logo_1796667680945.jpg`;
+              return;
+            }
+            const parent = img.parentElement;
+            if (!parent) return;
+            if (kind === 'portrait') {
+              parent.innerHTML = `<div class="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-6 text-center text-slate-500"><svg class="h-10 w-10 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><p class="mt-3 text-sm font-semibold text-slate-700">Muhammad Fareed Mustafai</p></div>`;
+            } else {
+              parent.innerHTML = `<div class="flex h-full w-full items-center justify-center text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></div>`;
+            }
+          });
+        });
+
+        // =========================================================================
+        // 2. End-to-End Crypto (ECDH P-256 + AES-256-GCM)
+        // =========================================================================
+        async function generateSessionKeyPair() {
+          const keyPair = await window.crypto.subtle.generateKey(
+            { name: 'ECDH', namedCurve: 'P-256' },
+            false,
+            ['deriveKey', 'deriveBits']
+          );
+          const publicKeyJwk = await window.crypto.subtle.exportKey('jwk', keyPair.publicKey);
+          return { keyPair, publicKeyJwk };
+        }
+
+        async function deriveSharedAesKey(localPrivateKey, remotePublicKeyJwk) {
+          const remotePub = await window.crypto.subtle.importKey(
+            'jwk',
+            remotePublicKeyJwk,
+            { name: 'ECDH', namedCurve: 'P-256' },
+            false,
+            []
+          );
+          return window.crypto.subtle.deriveKey(
+            { name: 'ECDH', public: remotePub },
+            localPrivateKey,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['encrypt', 'decrypt']
+          );
+        }
+
+        async function computeSafetyFingerprint(jwkA, jwkB) {
+          const pair = [`${jwkA.x || ''}:${jwkA.y || ''}`, `${jwkB.x || ''}:${jwkB.y || ''}`].sort();
+          const digest = await window.crypto.subtle.digest('SHA-256', textEncoder.encode(pair.join('|')));
+          const bytes = new Uint8Array(digest);
+          const hex = Array.from(bytes.slice(0, 6))
+            .map((b) => b.toString(16).padStart(2, '0').toUpperCase())
+            .join('');
+          return `${hex.slice(0, 4)} · ${hex.slice(4, 8)} · ${hex.slice(8, 12)}`;
+        }
+
+        function buildChunkIv(fileIndex, chunkIndex) {
+          const ivBuffer = new ArrayBuffer(12);
+          const view = new DataView(ivBuffer);
+          view.setUint32(0, 0x42445032, false);
+          view.setUint32(4, fileIndex >>> 0, false);
+          view.setUint32(8, chunkIndex >>> 0, false);
+          return new Uint8Array(ivBuffer);
+        }
+
+        function toBase64(bytes) {
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        }
+
+        function fromBase64(b64) {
+          const bin = atob(b64);
+          const bytes = new Uint8Array(new ArrayBuffer(bin.length));
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return bytes;
+        }
+
+        async function encryptJsonControl(aesKey, payload) {
+          const iv = new Uint8Array(new ArrayBuffer(12));
+          window.crypto.getRandomValues(iv);
+          const encoded = textEncoder.encode(JSON.stringify(payload));
+          const cipher = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded);
+          return JSON.stringify({ iv: toBase64(iv), data: toBase64(new Uint8Array(cipher)) });
+        }
+
+        async function decryptJsonControl(aesKey, raw) {
+          const env = JSON.parse(raw);
+          const plain = await window.crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: fromBase64(env.iv) },
+            aesKey,
+            fromBase64(env.data)
+          );
+          return JSON.parse(textDecoder.decode(plain));
+        }
+
+        // =========================================================================
+        // 3. Zero-Dependency CRC32 + STORE ZIP Builder (for Multi-File & APK Source)
+        // =========================================================================
+        const CRC_TABLE = (() => {
+          const t = new Uint32Array(256);
+          for (let i = 0; i < 256; i++) {
+            let c = i;
+            for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+            t[i] = c >>> 0;
+          }
+          return t;
+        })();
+
+        function crc32(bytes) {
+          let c = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) {
+            c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+          }
+          return (c ^ 0xffffffff) >>> 0;
+        }
+
+        function buildStoreZipBlob(entries) {
+          // entries: Array<{ path: string, bytes: Uint8Array }>
+          const localParts = [];
+          const centralParts = [];
+          let offset = 0;
+
+          for (const entry of entries) {
+            const nameBytes = textEncoder.encode(entry.path.replace(/^\/+/, ''));
+            const data = entry.bytes;
+            const crc = crc32(data);
+
+            const localHeader = new ArrayBuffer(30 + nameBytes.length);
+            const lv = new DataView(localHeader);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint16(6, 0x0800, true); // UTF-8
+            lv.setUint16(8, 0, true); // STORE (no compression, full quality)
+            lv.setUint16(10, 0, true);
+            lv.setUint16(12, 0, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, data.length, true);
+            lv.setUint32(22, data.length, true);
+            lv.setUint16(26, nameBytes.length, true);
+            lv.setUint16(28, 0, true);
+            new Uint8Array(localHeader, 30).set(nameBytes);
+
+            localParts.push(localHeader, data);
+
+            const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+            const cv = new DataView(centralHeader);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint16(8, 0x0800, true);
+            cv.setUint16(10, 0, true);
+            cv.setUint16(12, 0, true);
+            cv.setUint16(14, 0, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, data.length, true);
+            cv.setUint32(24, data.length, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint16(30, 0, true);
+            cv.setUint16(32, 0, true);
+            cv.setUint16(34, 0, true);
+            cv.setUint16(36, 0, true);
+            cv.setUint32(38, 0, true);
+            cv.setUint32(42, offset, true);
+            new Uint8Array(centralHeader, 46).set(nameBytes);
+
+            centralParts.push(centralHeader);
+            offset += 30 + nameBytes.length + data.length;
+          }
+
+          let centralSize = 0;
+          for (const c of centralParts) centralSize += c.byteLength;
+
+          const eocd = new ArrayBuffer(22);
+          const ev = new DataView(eocd);
+          ev.setUint32(0, 0x06054b50, true);
+          ev.setUint16(4, 0, true);
+          ev.setUint16(6, 0, true);
+          ev.setUint16(8, entries.length, true);
+          ev.setUint16(10, entries.length, true);
+          ev.setUint32(12, centralSize, true);
+          ev.setUint32(16, offset, true);
+          ev.setUint16(20, 0, true);
+
+          return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+        }
+
+        function buildAndroidApkProjectZip(appUrl) {
+          const cleanUrl = (appUrl && appUrl.startsWith('http') ? appUrl : HOSTED_ORIGIN).replace(/\/+$/, '');
+          const add = (p, txt) => ({ path: p, bytes: textEncoder.encode(txt) });
+          return buildStoreZipBlob([
+            add(
+              'README.md',
+              `# BeamDrop Android APK Project\n\nPackage ID: com.fareedmustafai.beamdrop\nApp URL: ${cleanUrl}\n\n## Build APK\n1. Open this folder in Android Studio.\n2. Build > Build Bundle(s) / APK(s) > Build APK(s).\n3. Or run ./gradlew assembleDebug\n`
+            ),
+            add(
+              'settings.gradle.kts',
+              `pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\ndependencyResolutionManagement {\n    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n    repositories {\n        google()\n        mavenCentral()\n    }\n}\nrootProject.name = "BeamDrop"\ninclude(":app")\n`
+            ),
+            add(
+              'build.gradle.kts',
+              `plugins {\n    id("com.android.application") version "8.5.2" apply false\n    id("org.jetbrains.kotlin.android") version "1.9.24" apply false\n}\n`
+            ),
+            add(
+              'gradle.properties',
+              `org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nkotlin.code.style=official\nandroid.nonTransitiveRClass=true\n`
+            ),
+            add(
+              'app/build.gradle.kts',
+              `plugins {\n    id("com.android.application")\n    id("org.jetbrains.kotlin.android")\n}\n\nandroid {\n    namespace = "com.fareedmustafai.beamdrop"\n    compileSdk = 35\n\n    defaultConfig {\n        applicationId = "com.fareedmustafai.beamdrop"\n        minSdk = 24\n        targetSdk = 35\n        versionCode = 1\n        versionName = "1.0.0"\n    }\n\n    buildTypes {\n        release { isMinifyEnabled = false }\n    }\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions { jvmTarget = "17" }\n}\n\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n    implementation("androidx.appcompat:appcompat:1.7.0")\n    implementation("androidx.webkit:webkit:1.11.0")\n}\n`
+            ),
+            add(
+              'app/src/main/AndroidManifest.xml',
+              `<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />\n\n    <application\n        android:allowBackup="true"\n        android:label="@string/app_name"\n        android:supportsRtl="true"\n        android:theme="@style/Theme.AppCompat.Light.NoActionBar">\n        <activity\n            android:name=".MainActivity"\n            android:configChanges="orientation|screenSize|keyboardHidden"\n            android:exported="true">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n`
+            ),
+            add(
+              'app/src/main/res/values/strings.xml',
+              `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">BeamDrop</string>\n</resources>\n`
+            ),
+            add(
+              'app/src/main/java/com/fareedmustafai/beamdrop/MainActivity.kt',
+              `package com.fareedmustafai.beamdrop\n\nimport android.annotation.SuppressLint\nimport android.app.DownloadManager\nimport android.content.Context\nimport android.content.Intent\nimport android.net.Uri\nimport android.os.Bundle\nimport android.os.Environment\nimport android.webkit.*\nimport androidx.activity.result.contract.ActivityResultContracts\nimport androidx.appcompat.app.AppCompatActivity\n\nclass MainActivity : AppCompatActivity() {\n    private lateinit var webView: WebView\n    private var filePathCallback: ValueCallback<Array<Uri>>? = null\n\n    private val fileChooserLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->\n        val uris = if (result.resultCode == RESULT_OK) {\n            val data = result.data\n            when {\n                data?.clipData != null -> Array(data.clipData!!.itemCount) { i -> data.clipData!!.getItemAt(i).uri }\n                data?.data != null -> arrayOf(data.data!!)\n                else -> null\n            }\n        } else null\n        filePathCallback?.onReceiveValue(uris)\n        filePathCallback = null\n    }\n\n    @SuppressLint("SetJavaScriptEnabled")\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        webView = WebView(this)\n        setContentView(webView)\n        webView.settings.apply {\n            javaScriptEnabled = true\n            domStorageEnabled = true\n            allowFileAccess = true\n            allowContentAccess = true\n            mediaPlaybackRequiresUserGesture = false\n        }\n        webView.webViewClient = WebViewClient()\n        webView.webChromeClient = object : WebChromeClient() {\n            override fun onShowFileChooser(v: WebView?, cb: ValueCallback<Array<Uri>>?, p: FileChooserParams?): Boolean {\n                filePathCallback?.onReceiveValue(null)\n                filePathCallback = cb\n                val intent = Intent(Intent.ACTION_GET_CONTENT).apply {\n                    addCategory(Intent.CATEGORY_OPENABLE)\n                    type = "*/*"\n                    putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)\n                }\n                fileChooserLauncher.launch(Intent.createChooser(intent, "Select Files to Send"))\n                return true\n            }\n        }\n        webView.setDownloadListener { url, _, cd, mime, _ ->\n            if (url.startsWith("http")) {\n                val req = DownloadManager.Request(Uri.parse(url)).apply {\n                    setMimeType(mime)\n                    val fileName = URLUtil.guessFileName(url, cd, mime)\n                    setTitle(fileName)\n                    setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)\n                    setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)\n                }\n                (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(req)\n            }\n        }\n        webView.loadUrl("${cleanUrl}")\n    }\n\n    @Deprecated("Deprecated in Java")\n    override fun onBackPressed() {\n        if (webView.canGoBack()) webView.goBack() else super.onBackPressed()\n    }\n}\n`
+            ),
+          ]);
+        }
+
+        // =========================================================================
+        // 4. Zero-Dependency Serverless MQTT-over-WSS Client (for Vercel / file://)
+        // =========================================================================
+        const MQTT_TOPIC_PREFIX = 'beamdrop/v1';
+        const MQTT_BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+
+        function encodeRemainingLength(len) {
+          const out = [];
+          let x = len;
+          do {
+            let b = x % 128;
+            x = Math.floor(x / 128);
+            if (x > 0) b |= 128;
+            out.push(b);
+          } while (x > 0);
+          return out;
+        }
+
+        function encodeMqttStr(str) {
+          const bytes = textEncoder.encode(str);
+          const out = new Uint8Array(2 + bytes.length);
+          out[0] = (bytes.length >> 8) & 0xff;
+          out[1] = bytes.length & 0xff;
+          out.set(bytes, 2);
+          return out;
+        }
+
+        function concatUint8(parts) {
+          let total = 0;
+          for (const p of parts) total += p.length;
+          const out = new Uint8Array(new ArrayBuffer(total));
+          let off = 0;
+          for (const p of parts) {
+            out.set(p, off);
+            off += p.length;
+          }
+          return out;
+        }
+
+        function buildMqttPacket(header, payload) {
+          const rem = new Uint8Array(encodeRemainingLength(payload.length));
+          const out = new Uint8Array(new ArrayBuffer(1 + rem.length + payload.length));
+          out[0] = header;
+          out.set(rem, 1);
+          out.set(payload, 1 + rem.length);
+          return out;
+        }
+
+        class ServerlessMqttSignalClient {
+          constructor(displayName, deviceName, deviceType, onMessage, onOpenReady, onFatalError) {
+            this.ws = null;
+            this.rxBuffer = new Uint8Array(0);
+            this.packetId = 1;
+            this.pingTimer = null;
+            this.closed = false;
+            this.pendingLookup = null;
+            this.myInfo = {
+              key: randomSessionKey(),
+              displayName,
+              deviceName,
+              deviceType,
+              connectedAt: Date.now(),
+            };
+            this.onMessage = onMessage;
+            this.onOpenReady = onOpenReady;
+            this.onFatalError = onFatalError;
+          }
+
+          connect(brokerIndex = 0) {
+            if (this.closed) return;
+            const url = MQTT_BROKERS[brokerIndex];
+            if (!url) {
+              this.onFatalError();
+              return;
+            }
+            const ws = new WebSocket(url, 'mqtt');
+            ws.binaryType = 'arraybuffer';
+            this.ws = ws;
+            let opened = false;
+
+            ws.onopen = () => {
+              opened = true;
+              const clientId = `bd_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
+              const willTopic = `${MQTT_TOPIC_PREFIX}/peers/${this.myInfo.key}`;
+              const payload = concatUint8([
+                encodeMqttStr('MQTT'),
+                new Uint8Array([4, 0x26, 0, 30]),
+                encodeMqttStr(clientId),
+                encodeMqttStr(willTopic),
+                encodeMqttStr(''),
+              ]);
+              ws.send(buildMqttPacket(0x10, payload));
+            };
+
+            ws.onmessage = (ev) => {
+              if (!(ev.data instanceof ArrayBuffer)) return;
+              const chunk = new Uint8Array(ev.data);
+              const combined = new Uint8Array(this.rxBuffer.length + chunk.length);
+              combined.set(this.rxBuffer, 0);
+              combined.set(chunk, this.rxBuffer.length);
+              this.rxBuffer = combined;
+              this.drainPackets();
+            };
+
+            ws.onerror = () => {
+              if (!opened && !this.closed) {
+                try { ws.close(); } catch {}
+                this.connect(brokerIndex + 1);
+              }
+            };
+
+            ws.onclose = () => {
+              if (this.pingTimer !== null) {
+                window.clearInterval(this.pingTimer);
+                this.pingTimer = null;
+              }
+              if (!this.closed && opened) {
+                window.setTimeout(() => this.connect(0), 2000);
+              }
+            };
+          }
+
+          drainPackets() {
+            while (this.rxBuffer.length >= 2) {
+              let mul = 1;
+              let rem = 0;
+              let idx = 1;
+              let b = 0;
+              do {
+                if (idx >= this.rxBuffer.length) return;
+                b = this.rxBuffer[idx++];
+                rem += (b & 127) * mul;
+                mul *= 128;
+              } while ((b & 128) !== 0);
+              const totalLen = idx + rem;
+              if (this.rxBuffer.length < totalLen) return;
+              const header = this.rxBuffer[0];
+              const body = this.rxBuffer.slice(idx, totalLen);
+              this.rxBuffer = this.rxBuffer.slice(totalLen);
+              this.handlePacket(header, body);
+            }
+          }
+
+          handlePacket(header, body) {
+            const type = header & 0xf0;
+            if (type === 0x20 && body.length >= 2 && body[1] === 0) {
+              this.onOpenReady();
+              this.subscribe(`${MQTT_TOPIC_PREFIX}/inbox/${this.myInfo.key}`);
+              this.publish(`${MQTT_TOPIC_PREFIX}/peers/${this.myInfo.key}`, JSON.stringify(this.myInfo), true);
+              this.onMessage({ type: 'peer:registered', peer: this.myInfo });
+              if (this.pingTimer !== null) window.clearInterval(this.pingTimer);
+              this.pingTimer = window.setInterval(() => {
+                if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+                  this.ws.send(new Uint8Array([0xc0, 0x00]));
+                }
+              }, 20000);
+              return;
+            }
+            if (type === 0x30 && body.length >= 2) {
+              const tLen = (body[0] << 8) | body[1];
+              let pos = 2 + tLen;
+              const topic = textDecoder.decode(body.slice(2, pos));
+              const qos = (header >> 1) & 0x03;
+              if (qos > 0) pos += 2;
+              const raw = textDecoder.decode(body.slice(pos));
+
+              if (topic.startsWith(`${MQTT_TOPIC_PREFIX}/peers/`)) {
+                const key = topic.slice(`${MQTT_TOPIC_PREFIX}/peers/`.length);
+                if (this.pendingLookup && this.pendingLookup.key === key) {
+                  window.clearTimeout(this.pendingLookup.timer);
+                  const query = this.pendingLookup.query;
+                  this.pendingLookup = null;
+                  this.unsubscribe(topic);
+                  if (!raw) {
+                    this.onMessage({ type: 'peer:lookup_result', query, found: false });
+                    return;
+                  }
+                  try {
+                    const peer = JSON.parse(raw);
+                    this.onMessage({ type: 'peer:lookup_result', query, found: true, peer });
+                  } catch {
+                    this.onMessage({ type: 'peer:lookup_result', query, found: false });
+                  }
+                }
+                return;
+              }
+              if (topic === `${MQTT_TOPIC_PREFIX}/inbox/${this.myInfo.key}` && raw) {
+                try {
+                  this.onMessage(JSON.parse(raw));
+                } catch {}
+              }
+            }
+          }
+
+          subscribe(topic) {
+            if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+            const pid = this.packetId++;
+            this.ws.send(buildMqttPacket(0x82, concatUint8([new Uint8Array([(pid >> 8) & 0xff, pid & 0xff]), encodeMqttStr(topic), new Uint8Array([0])])));
+          }
+
+          unsubscribe(topic) {
+            if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+            const pid = this.packetId++;
+            this.ws.send(buildMqttPacket(0xa2, concatUint8([new Uint8Array([(pid >> 8) & 0xff, pid & 0xff]), encodeMqttStr(topic)])));
+          }
+
+          publish(topic, msg, retain = false) {
+            if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+            this.ws.send(buildMqttPacket(retain ? 0x31 : 0x30, concatUint8([encodeMqttStr(topic), textEncoder.encode(msg)])));
+          }
+
+          rotateKey() {
+            const oldKey = this.myInfo.key;
+            this.publish(`${MQTT_TOPIC_PREFIX}/peers/${oldKey}`, '', true);
+            this.unsubscribe(`${MQTT_TOPIC_PREFIX}/inbox/${oldKey}`);
+            const newKey = randomSessionKey();
+            this.myInfo = { ...this.myInfo, key: newKey };
+            this.subscribe(`${MQTT_TOPIC_PREFIX}/inbox/${newKey}`);
+            this.publish(`${MQTT_TOPIC_PREFIX}/peers/${newKey}`, JSON.stringify(this.myInfo), true);
+            this.onMessage({ type: 'peer:key_rotated', key: newKey });
+          }
+
+          updateProfile(displayName, deviceName, deviceType) {
+            this.myInfo = { ...this.myInfo, displayName, deviceName, deviceType };
+            this.publish(`${MQTT_TOPIC_PREFIX}/peers/${this.myInfo.key}`, JSON.stringify(this.myInfo), true);
+            this.onMessage({ type: 'peer:registered', peer: this.myInfo });
+          }
+
+          lookupPeer(rawKey) {
+            const norm = normalizeFullKey(rawKey);
+            if (!norm) {
+              this.onMessage({ type: 'peer:lookup_result', query: rawKey, found: false });
+              return;
+            }
+            if (norm === this.myInfo.key) {
+              this.onMessage({ type: 'peer:lookup_result', query: norm, found: true, isSelf: true, peer: this.myInfo });
+              return;
+            }
+            if (this.pendingLookup) {
+              window.clearTimeout(this.pendingLookup.timer);
+              this.unsubscribe(`${MQTT_TOPIC_PREFIX}/peers/${this.pendingLookup.key}`);
+            }
+            const topic = `${MQTT_TOPIC_PREFIX}/peers/${norm}`;
+            const timer = window.setTimeout(() => {
+              if (this.pendingLookup && this.pendingLookup.key === norm) {
+                this.pendingLookup = null;
+                this.unsubscribe(topic);
+                this.onMessage({ type: 'peer:lookup_result', query: norm, found: false });
+              }
+            }, 2500);
+            this.pendingLookup = { key: norm, query: norm, timer };
+            this.subscribe(topic);
+          }
+
+          sendToPeer(targetKey, payload) {
+            const norm = normalizeFullKey(targetKey);
+            if (!norm) return;
+            this.publish(`${MQTT_TOPIC_PREFIX}/inbox/${norm}`, JSON.stringify(payload), false);
+          }
+
+          getInfo() { return this.myInfo; }
+
+          close() {
+            this.closed = true;
+            if (this.pingTimer !== null) window.clearInterval(this.pingTimer);
+            if (this.pendingLookup) window.clearTimeout(this.pendingLookup.timer);
+            if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+              this.publish(`${MQTT_TOPIC_PREFIX}/peers/${this.myInfo.key}`, '', true);
+              this.ws.send(new Uint8Array([0xe0, 0x00]));
+            }
+            try { this.ws?.close(); } catch {}
+          }
+        }
+
+        // =========================================================================
+        // 5. Application State
+        // =========================================================================
+        const detected = detectDeviceInfo();
+        const state = {
+          displayName: (() => { try { return localStorage.getItem('beamdrop_display_name') || 'My Device'; } catch { return 'My Device'; } })(),
+          deviceName: (() => { try { return localStorage.getItem('beamdrop_device_name') || detected.deviceName; } catch { return detected.deviceName; } })(),
+          deviceType: detected.deviceType,
+          myKey: '',
+          connectionState: 'connecting_ws',
+          errorMessage: null,
+          lookupState: { loading: false, searched: false, query: '', found: false, isSelf: false, peer: null },
+          incomingRequest: null,
+          autoAccept: false,
+          remotePeer: null,
+          safetyCode: '',
+          outgoingFiles: [],
+          incomingFiles: [],
+          isPaused: false,
+          activePage: window.location.hash === '#creator' ? 'creator' : 'transfer',
+
+          ws: null,
+          mqtt: null,
+          pc: null,
+          dc: null,
+          ecdh: null,
+          aesKey: null,
+          pendingIce: [],
+          resumeResolver: null,
+          cancelledIds: new Set(),
+          outgoingQueue: [],
+          isSending: false,
+          fileIndexCounter: 1,
+          receiveSerial: Promise.resolve(),
+          activeReceivesByIndex: new Map(),
+          activeReceivesById: new Map(),
+          completedBlobs: new Map(),
+          objectUrls: [],
+          deferredInstallPrompt: null,
+        };
+
+        // =========================================================================
+        // 6. DOM References & Rendering Functions
+        // =========================================================================
+        const el = {
+          workspace: document.getElementById('workspace'),
+          creatorPage: document.getElementById('creator-page'),
+          navTransfer: document.getElementById('nav-transfer'),
+          navCreator: document.getElementById('nav-creator'),
+          errorBanner: document.getElementById('error-banner'),
+          errorBannerText: document.getElementById('error-banner-text'),
+          statusDot: document.getElementById('status-dot'),
+          statusText: document.getElementById('status-text'),
+          myKeyDisplay: document.getElementById('my-key-display'),
+          btnCopyKey: document.getElementById('btn-copy-key'),
+          copyKeyLabel: document.getElementById('copy-key-label'),
+          btnRotateKey: document.getElementById('btn-rotate-key'),
+          profileForm: document.getElementById('profile-form'),
+          displayNameInput: document.getElementById('display-name-input'),
+          deviceNameInput: document.getElementById('device-name-input'),
+          autoAcceptCheckbox: document.getElementById('auto-accept-checkbox'),
+          profileSaveIcon: document.getElementById('profile-save-icon'),
+          profileSaveLabel: document.getElementById('profile-save-label'),
+          searchForm: document.getElementById('search-form'),
+          searchKeyInput: document.getElementById('search-key-input'),
+          btnSearchPeer: document.getElementById('btn-search-peer'),
+          lookupResult: document.getElementById('lookup-result'),
+          incomingRequestCard: document.getElementById('incoming-request-card'),
+          incomingReqTitle: document.getElementById('incoming-req-title'),
+          incomingReqMeta: document.getElementById('incoming-req-meta'),
+          btnDeclineRequest: document.getElementById('btn-decline-request'),
+          btnAcceptRequest: document.getElementById('btn-accept-request'),
+          pairedPeerBar: document.getElementById('paired-peer-bar'),
+          dropzoneOuter: document.getElementById('dropzone-outer'),
+          dropzoneInner: document.getElementById('dropzone-inner'),
+          dropzoneTitle: document.getElementById('dropzone-title'),
+          filePickerInput: document.getElementById('file-picker-input'),
+          folderPickerInput: document.getElementById('folder-picker-input'),
+          btnSendFiles: document.getElementById('btn-send-files'),
+          btnSendFolder: document.getElementById('btn-send-folder'),
+          transferQueueContainer: document.getElementById('transfer-queue-container'),
+          getAppModal: document.getElementById('get-app-modal'),
+          modalPwaBody: document.getElementById('modal-pwa-body'),
+          modalInstalledBadge: document.getElementById('modal-installed-badge'),
+          btnBannerPwaInstall: document.getElementById('btn-banner-pwa-install'),
+          offlineIndicator: document.getElementById('offline-indicator'),
+        };
+
+        el.displayNameInput.value = state.displayName;
+        el.deviceNameInput.value = state.deviceName;
+        el.profileSaveIcon.innerHTML = deviceIconSvg(state.deviceType, 'h-3.5 w-3.5');
+
+        function setError(msg) {
+          state.errorMessage = msg;
+          if (msg) {
+            el.errorBannerText.textContent = msg;
+            el.errorBanner.classList.remove('hidden');
+          } else {
+            el.errorBanner.classList.add('hidden');
+          }
+        }
+
+        function renderStatus() {
+          let label = 'Reconnecting...';
+          let dotColor = 'bg-slate-400';
+          if (state.connectionState === 'connected' && state.remotePeer) {
+            label = `Encrypted link active with ${state.remotePeer.displayName}`;
+            dotColor = 'bg-emerald-600';
+          } else if (state.connectionState === 'negotiating') {
+            label = 'Establishing direct P2P tunnel...';
+            dotColor = 'bg-amber-500';
+          } else if (state.connectionState === 'requesting') {
+            label = 'Waiting for device approval...';
+            dotColor = 'bg-amber-500';
+          } else if (state.connectionState === 'ready') {
+            label = 'Online · Ready to pair';
+            dotColor = 'bg-emerald-600';
+          } else if (state.connectionState === 'connecting_ws') {
+            label = 'Connecting to signaling relay...';
+            dotColor = 'bg-amber-500';
+          }
+          el.statusText.textContent = label;
+          el.statusDot.className = `h-2 w-2 rounded-full ${dotColor}`;
+          el.myKeyDisplay.textContent = state.myKey || '--- ---';
+          el.btnCopyKey.disabled = !state.myKey;
+          el.btnRotateKey.disabled = !state.myKey;
+        }
+
+        function renderLookup() {
+          const ls = state.lookupState;
+          el.btnSearchPeer.textContent = ls.loading ? 'Searching...' : 'Search';
+          const cleanLen = el.searchKeyInput.value.replace(/[^A-Z0-9]/g, '').length;
+          el.btnSearchPeer.disabled = cleanLen < 6 || ls.loading;
+
+          if (!ls.searched) {
+            el.lookupResult.classList.add('hidden');
+            return;
+          }
+          el.lookupResult.classList.remove('hidden');
+
+          if (ls.found && ls.peer) {
+            if (ls.isSelf) {
+              el.lookupResult.innerHTML = `<p class="text-xs text-slate-600">Key <span class="font-mono font-semibold">${escapeHtml(ls.peer.key)}</span> belongs to this browser session. Open BeamDrop on your other device and search this key from there.</p>`;
+              return;
+            }
+            const alreadyConnected = state.remotePeer && state.remotePeer.key === ls.peer.key;
+            const disabled = state.connectionState === 'requesting' || state.connectionState === 'negotiating' || alreadyConnected;
+            const btnLabel = alreadyConnected ? 'Connected' : state.connectionState === 'requesting' ? 'Requesting...' : 'Connect';
+
+            el.lookupResult.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+                    ${deviceIconSvg(ls.peer.deviceType, 'h-5 w-5')}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-bold text-slate-900">${escapeHtml(ls.peer.displayName)}</p>
+                    <p class="truncate text-xs text-slate-500">${escapeHtml(ls.peer.deviceName)} · <span class="font-mono">${escapeHtml(ls.peer.key)}</span></p>
+                  </div>
+                </div>
+                <button id="btn-connect-found-peer" type="button" ${disabled ? 'disabled' : ''} class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+                  ${btnLabel}
+                </button>
+              </div>
+            `;
+            document.getElementById('btn-connect-found-peer')?.addEventListener('click', () => connectToPeer(ls.peer));
+          } else {
+            el.lookupResult.innerHTML = `<p class="text-xs text-slate-600">No active device found for <span class="font-mono font-semibold">${escapeHtml(ls.query)}</span>. Make sure the recipient has BeamDrop open.</p>`;
+          }
+        }
+
+        function renderIncomingRequest() {
+          if (!state.incomingRequest) {
+            el.incomingRequestCard.classList.add('hidden');
+            return;
+          }
+          el.incomingRequestCard.classList.remove('hidden');
+          el.incomingReqTitle.textContent = `${state.incomingRequest.from.displayName} wants to connect`;
+          el.incomingReqMeta.innerHTML = `${escapeHtml(state.incomingRequest.from.deviceName)} · Key <span class="font-mono">${escapeHtml(state.incomingRequest.from.key)}</span>`;
+        }
+
+        function renderTransferSurface(isDragging = false) {
+          const connected = state.connectionState === 'connected' && state.remotePeer !== null;
+
+          if (connected && state.remotePeer) {
+            el.pairedPeerBar.innerHTML = `
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                  ${deviceIconSvg(state.remotePeer.deviceType, 'h-5 w-5')}
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold text-slate-900">${escapeHtml(state.remotePeer.displayName)}</p>
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span class="truncate">${escapeHtml(state.remotePeer.deviceName)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="inline-flex items-center gap-1 font-mono text-emerald-700">
+                      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      ${escapeHtml(state.safetyCode)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-disconnect-peer" type="button" class="min-h-[40px] rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer">
+                Disconnect
+              </button>
+            `;
+            document.getElementById('btn-disconnect-peer')?.addEventListener('click', disconnectPeer);
+          } else {
+            el.pairedPeerBar.innerHTML = `
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">No device connected yet</p>
+                  <p class="text-xs text-slate-500">
+                    Share your key <span class="font-mono font-semibold text-slate-700">${escapeHtml(state.myKey || '...')}</span> or search the recipient&apos;s key to unlock direct transfers.
+                  </p>
+                </div>
+              </div>
+            `;
+          }
+
+          el.dropzoneOuter.className = `p-6 transition-colors ${isDragging ? 'bg-blue-50/80' : connected ? 'bg-white' : 'bg-slate-50/50'}`;
+          el.dropzoneInner.className = `flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-colors ${
+            isDragging ? 'border-blue-500 bg-blue-50/60' : connected ? 'border-slate-300 bg-slate-50/50' : 'border-slate-200 bg-slate-50/70'
+          }`;
+          el.dropzoneTitle.textContent = connected
+            ? 'Drop any files or folders to send immediately'
+            : 'Connect to a peer to begin streaming files';
+          el.btnSendFiles.disabled = !connected;
+          el.btnSendFolder.disabled = !connected;
+        }
+
+        function statusLabelHtml(item) {
+          if (item.status === 'completed') {
+            return `<span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Complete</span>`;
+          }
+          if (item.status === 'failed') {
+            return `<span class="inline-flex items-center gap-1 text-xs font-medium text-red-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Failed</span>`;
+          }
+          if (item.status === 'cancelled') return `<span class="text-xs font-medium text-slate-500">Cancelled</span>`;
+          if (item.status === 'paused') return `<span class="text-xs font-medium text-amber-700">Paused</span>`;
+          if (item.status === 'queued') return `<span class="text-xs font-medium text-slate-500">Queued</span>`;
+          return `<span class="font-mono text-xs font-medium text-blue-600 tabular-nums">${escapeHtml(formatSpeed(item.speedBps))}</span>`;
+        }
+
+        function renderQueue() {
+          const out = state.outgoingFiles;
+          const inc = state.incomingFiles;
+          if (out.length === 0 && inc.length === 0) {
+            el.transferQueueContainer.innerHTML = `
+              <div class="px-6 py-8 text-center">
+                <p class="text-sm font-medium text-slate-700">No active transfers yet</p>
+                <p class="mt-1 text-xs text-slate-500">Select files, videos, APKs, or entire folders above once a device is connected.</p>
+              </div>
+            `;
+            return;
+          }
+
+          const hasActiveOut = out.some((f) => f.status === 'transferring' || f.status === 'paused' || f.status === 'queued');
+          const completedIncCount = inc.filter((f) => f.status === 'completed').length;
+          const hasClearable =
+            out.some((f) => f.status === 'completed' || f.status === 'cancelled' || f.status === 'failed') ||
+            inc.some((f) => f.status === 'completed' || f.status === 'cancelled' || f.status === 'failed');
+
+          const pauseBtn = hasActiveOut
+            ? `<button id="btn-toggle-pause" type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer">${state.isPaused ? 'Resume' : 'Pause'}</button>`
+            : '';
+
+          const zipBtn =
+            completedIncCount > 1
+              ? `<button id="btn-download-all-zip" type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer">Save All as ZIP</button>`
+              : '';
+
+          const clearBtn = hasClearable
+            ? `<button id="btn-clear-done" type="button" class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer">Clear Done</button>`
+            : '';
+
+          const renderRow = (item, direction) => {
+            const pct = item.size > 0 ? Math.min(100, (item.transferredBytes / item.size) * 100) : 100;
+            const barColor =
+              item.status === 'completed'
+                ? 'bg-emerald-600'
+                : item.status === 'failed'
+                ? 'bg-red-600'
+                : item.status === 'paused'
+                ? 'bg-amber-500'
+                : 'bg-blue-600';
+
+            const etaHtml =
+              item.status === 'transferring' && item.etaSeconds !== null
+                ? `<span aria-hidden="true">·</span><span class="font-mono tabular-nums">${escapeHtml(formatEta(item.etaSeconds))}</span>`
+                : '';
+
+            const actionHtml =
+              direction === 'in'
+                ? item.status === 'completed' && item.downloadUrl
+                  ? `<a href="${item.downloadUrl}" download="${escapeHtml(item.name)}" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap shrink-0">Save</a>`
+                  : ''
+                : item.status === 'queued' || item.status === 'transferring' || item.status === 'paused'
+                ? `<button type="button" data-cancel-id="${escapeHtml(item.id)}" class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Cancel ${escapeHtml(item.name)}"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`
+                : '';
+
+            const errHtml = item.error ? `<p class="mt-1 text-xs text-red-600">${escapeHtml(item.error)}</p>` : '';
+
+            return `
+              <li class="px-6 py-4">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex min-w-0 items-start gap-3">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700">
+                      ${fileIconSvg(item.name, item.mimeType)}
+                    </div>
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-semibold text-slate-900" title="${escapeHtml(item.relativePath)}">${escapeHtml(item.relativePath)}</p>
+                      <div class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span>${direction === 'in' ? 'Incoming' : 'Sending'}</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="font-mono tabular-nums">${escapeHtml(formatBytes(item.transferredBytes))} / ${escapeHtml(formatBytes(item.size))}</span>
+                        ${etaHtml}
+                      </div>
+                      ${errHtml}
+                    </div>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-3">
+                    ${statusLabelHtml(item)}
+                    ${actionHtml}
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center gap-3">
+                  <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full transition-[width] duration-150 ${barColor}" style="width: ${pct.toFixed(2)}%"></div>
+                  </div>
+                  <span class="w-12 text-right font-mono text-xs font-semibold text-slate-700 tabular-nums">${pct.toFixed(0)}%</span>
+                </div>
+              </li>
+            `;
+          };
+
+          el.transferQueueContainer.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 px-6 py-3 border-b border-slate-200">
+              <div class="flex items-center gap-3 text-xs text-slate-600">
+                <span class="font-semibold text-slate-900">Transfer Queue</span>
+                <span aria-hidden="true">·</span>
+                <span class="font-mono tabular-nums">${out.length} sent / ${inc.length} received</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">${pauseBtn}${zipBtn}${clearBtn}</div>
+            </div>
+            <ul class="divide-y divide-slate-200 max-h-[420px] overflow-y-auto">
+              ${inc.map((i) => renderRow(i, 'in')).join('')}
+              ${out.map((i) => renderRow(i, 'out')).join('')}
+            </ul>
+          `;
+
+          document.getElementById('btn-toggle-pause')?.addEventListener('click', togglePause);
+          document.getElementById('btn-download-all-zip')?.addEventListener('click', downloadIncomingAsZip);
+          document.getElementById('btn-clear-done')?.addEventListener('click', clearCompleted);
+          el.transferQueueContainer.querySelectorAll('[data-cancel-id]').forEach((btn) => {
+            btn.addEventListener('click', () => cancelOutgoingFile(btn.getAttribute('data-cancel-id')));
+          });
+        }
+
+        function renderAll() {
+          renderStatus();
+          renderLookup();
+          renderIncomingRequest();
+          renderTransferSurface();
+          renderQueue();
+        }
+
+        // =========================================================================
+        // 7. Navigation (Transfer <-> Creator)
+        // =========================================================================
+        function navigateTo(page, anchorId) {
+          state.activePage = page;
+          if (page === 'creator') {
+            el.workspace.classList.add('hidden');
+            el.creatorPage.classList.remove('hidden');
+            el.navCreator.classList.add('text-slate-900', 'font-semibold');
+            el.navTransfer.classList.remove('text-slate-900', 'font-semibold');
+            window.history.replaceState(null, '', '#creator');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          el.creatorPage.classList.add('hidden');
+          el.workspace.classList.remove('hidden');
+          el.navTransfer.classList.add('text-slate-900', 'font-semibold');
+          el.navCreator.classList.remove('text-slate-900', 'font-semibold');
+          window.history.replaceState(null, '', anchorId ? `#${anchorId}` : '#workspace');
+          if (anchorId) {
+            window.setTimeout(() => document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth' }), 40);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+
+        document.querySelectorAll('[data-nav]').forEach((node) => {
+          node.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo(node.getAttribute('data-nav'), node.getAttribute('data-anchor'));
+          });
+        });
+
+        window.addEventListener('hashchange', () => {
+          navigateTo(window.location.hash === '#creator' ? 'creator' : 'transfer');
+        });
+        if (state.activePage === 'creator') navigateTo('creator');
+
+        // =========================================================================
+        // 8. Dual Signaling + WebRTC + E2E DataChannel Engine
+        // =========================================================================
+        function sendSignal(msg) {
+          if (state.mqtt) {
+            const me = state.mqtt.getInfo();
+            if (msg.type === 'peer:rotate_key') state.mqtt.rotateKey();
+            else if (msg.type === 'peer:update_profile') state.mqtt.updateProfile(msg.displayName, msg.deviceName, msg.deviceType);
+            else if (msg.type === 'peer:lookup') state.mqtt.lookupPeer(msg.targetKey);
+            else if (msg.type === 'signal:connect_request') {
+              state.mqtt.sendToPeer(msg.targetKey, { type: 'signal:incoming_request', from: me, ecdhPublicKeyJwk: msg.ecdhPublicKeyJwk });
+            } else if (msg.type === 'signal:connect_response') {
+              state.mqtt.sendToPeer(msg.targetKey, {
+                type: 'signal:connect_response',
+                from: me,
+                accepted: msg.accepted,
+                ecdhPublicKeyJwk: msg.ecdhPublicKeyJwk,
+                reason: msg.reason,
+              });
+            } else if (msg.type === 'signal:offer') {
+              state.mqtt.sendToPeer(msg.targetKey, { type: 'signal:offer', fromKey: me.key, sdp: msg.sdp });
+            } else if (msg.type === 'signal:answer') {
+              state.mqtt.sendToPeer(msg.targetKey, { type: 'signal:answer', fromKey: me.key, sdp: msg.sdp });
+            } else if (msg.type === 'signal:ice') {
+              state.mqtt.sendToPeer(msg.targetKey, { type: 'signal:ice', fromKey: me.key, candidate: msg.candidate });
+            } else if (msg.type === 'signal:disconnect') {
+              state.mqtt.sendToPeer(msg.targetKey, { type: 'signal:peer_disconnected', fromKey: me.key });
+            }
+            return;
+          }
+          if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+            state.ws.send(JSON.stringify(msg));
+          }
+        }
+
+        function closeRtcObjectsOnly() {
+          if (state.dc) {
+            try {
+              state.dc.onopen = null;
+              state.dc.onclose = null;
+              state.dc.onerror = null;
+              state.dc.onmessage = null;
+              state.dc.close();
+            } catch {}
+            state.dc = null;
+          }
+          if (state.pc) {
+            try {
+              state.pc.onicecandidate = null;
+              state.pc.onconnectionstatechange = null;
+              state.pc.ondatachannel = null;
+              state.pc.close();
+            } catch {}
+            state.pc = null;
+          }
+          state.pendingIce = [];
+        }
+
+        function teardownPeerConnection(resetState = true) {
+          closeRtcObjectsOnly();
+          state.aesKey = null;
+          state.remotePeer = null;
+          if (resetState) {
+            state.safetyCode = '';
+            const ready = (state.ws && state.ws.readyState === WebSocket.OPEN) || Boolean(state.mqtt);
+            state.connectionState = ready ? 'ready' : 'disconnected';
+            renderAll();
+          }
+        }
+
+        function setupDataChannel(channel) {
+          state.dc = channel;
+          channel.binaryType = 'arraybuffer';
+          channel.bufferedAmountLowThreshold = BUFFER_LOW_WATER;
+
+          if (channel.readyState === 'open') {
+            state.connectionState = 'connected';
+            setError(null);
+            renderAll();
+          }
+
+          channel.onopen = () => {
+            if (state.dc !== channel) return;
+            state.connectionState = 'connected';
+            setError(null);
+            renderAll();
+          };
+
+          channel.onclose = () => {
+            if (state.dc !== channel) return;
+            teardownPeerConnection(true);
+          };
+
+          channel.onerror = () => {
+            if (state.dc !== channel) return;
+            setError('Peer connection interrupted. Check network and reconnect.');
+          };
+
+          channel.onmessage = (event) => {
+            state.receiveSerial = state.receiveSerial
+              .then(async () => {
+                const aesKey = state.aesKey;
+                if (!aesKey) return;
+
+                if (typeof event.data === 'string') {
+                  const ctrl = await decryptJsonControl(aesKey, event.data);
+                  if (ctrl.type === 'file:start') {
+                    let writable = null;
+                    let opfsHandle = null;
+                    try {
+                      if (navigator.storage && navigator.storage.getDirectory) {
+                        const root = await navigator.storage.getDirectory();
+                        const candidate = await root.getFileHandle(`beamdrop-${ctrl.fileId}-${Date.now()}`, { create: true });
+                        if (typeof candidate.createWritable === 'function') {
+                          writable = await candidate.createWritable();
+                          opfsHandle = candidate;
+                        }
+                      }
+                    } catch {
+                      writable = null;
+                      opfsHandle = null;
+                    }
+
+                    const now = performance.now();
+                    const ctx = {
+                      fileId: ctrl.fileId,
+                      index: ctrl.index,
+                      name: ctrl.name,
+                      relativePath: ctrl.relativePath,
+                      size: ctrl.size,
+                      mimeType: ctrl.mimeType || 'application/octet-stream',
+                      receivedBytes: 0,
+                      lastUiUpdate: now,
+                      lastSampleBytes: 0,
+                      lastSampleTime: now,
+                      speedBps: 0,
+                      writable,
+                      opfsHandle,
+                      memoryChunks: [],
+                    };
+                    state.activeReceivesByIndex.set(ctrl.index, ctx);
+                    state.activeReceivesById.set(ctrl.fileId, ctx);
+                    state.incomingFiles.unshift({
+                      id: ctrl.fileId,
+                      index: ctrl.index,
+                      name: ctrl.name,
+                      relativePath: ctrl.relativePath,
+                      size: ctrl.size,
+                      mimeType: ctx.mimeType,
+                      lastModified: ctrl.lastModified,
+                      transferredBytes: 0,
+                      speedBps: 0,
+                      etaSeconds: null,
+                      status: 'transferring',
+                    });
+                    renderQueue();
+                  } else if (ctrl.type === 'file:end') {
+                    const ctx = state.activeReceivesById.get(ctrl.fileId);
+                    if (!ctx) return;
+
+                    let finalBlob;
+                    if (ctx.writable && ctx.opfsHandle) {
+                      await ctx.writable.close();
+                      const file = await ctx.opfsHandle.getFile();
+                      finalBlob = new File([file], ctx.name, { type: ctx.mimeType });
+                    } else {
+                      finalBlob = new Blob(ctx.memoryChunks, { type: ctx.mimeType });
+                      ctx.memoryChunks = [];
+                    }
+
+                    const url = URL.createObjectURL(finalBlob);
+                    state.objectUrls.push(url);
+                    state.completedBlobs.set(ctx.fileId, { blob: finalBlob, name: ctx.name, relativePath: ctx.relativePath });
+                    state.activeReceivesByIndex.delete(ctx.index);
+                    state.activeReceivesById.delete(ctx.fileId);
+
+                    state.incomingFiles = state.incomingFiles.map((item) =>
+                      item.id === ctx.fileId
+                        ? { ...item, transferredBytes: ctx.size, speedBps: ctx.speedBps, etaSeconds: 0, status: 'completed', downloadUrl: url }
+                        : item
+                    );
+                    renderQueue();
+                  } else if (ctrl.type === 'file:cancel') {
+                    const ctx = state.activeReceivesById.get(ctrl.fileId);
+                    if (!ctx) return;
+                    if (ctx.writable) { try { await ctx.writable.abort(); } catch {} }
+                    ctx.memoryChunks = [];
+                    state.activeReceivesByIndex.delete(ctx.index);
+                    state.activeReceivesById.delete(ctx.fileId);
+                    state.incomingFiles = state.incomingFiles.map((i) => (i.id === ctx.fileId ? { ...i, status: 'cancelled' } : i));
+                    renderQueue();
+                  }
+                  return;
+                }
+
+                if (event.data instanceof ArrayBuffer) {
+                  const buf = event.data;
+                  if (buf.byteLength < 20) return;
+                  const fileIndex = new DataView(buf, 0, 8).getUint32(0, false);
+                  const ctx = state.activeReceivesByIndex.get(fileIndex);
+                  if (!ctx) return;
+
+                  const iv = new Uint8Array(new ArrayBuffer(12));
+                  iv.set(new Uint8Array(buf, 8, 12));
+                  const plain = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, buf.slice(20));
+                  const plainBytes = new Uint8Array(plain);
+
+                  if (ctx.writable) await ctx.writable.write(plainBytes);
+                  else ctx.memoryChunks.push(plainBytes);
+
+                  ctx.receivedBytes += plainBytes.byteLength;
+                  const now = performance.now();
+                  const dt = now - ctx.lastSampleTime;
+                  if (dt >= 250) {
+                    const inst = ((ctx.receivedBytes - ctx.lastSampleBytes) / dt) * 1000;
+                    ctx.speedBps = ctx.speedBps === 0 ? inst : ctx.speedBps * 0.65 + inst * 0.35;
+                    ctx.lastSampleBytes = ctx.receivedBytes;
+                    ctx.lastSampleTime = now;
+                  }
+                  if (now - ctx.lastUiUpdate >= 140 || ctx.receivedBytes >= ctx.size) {
+                    ctx.lastUiUpdate = now;
+                    const rem = Math.max(0, ctx.size - ctx.receivedBytes);
+                    const eta = ctx.speedBps > 0 ? rem / ctx.speedBps : null;
+                    state.incomingFiles = state.incomingFiles.map((item) =>
+                      item.id === ctx.fileId
+                        ? { ...item, transferredBytes: Math.min(ctx.receivedBytes, ctx.size), speedBps: ctx.speedBps, etaSeconds: eta }
+                        : item
+                    );
+                    renderQueue();
+                  }
+                }
+              })
+              .catch((err) => console.error('Receive error:', err));
+          };
+        }
+
+        function createPeerConnection(targetKey, isInitiator) {
+          closeRtcObjectsOnly();
+          const pc = new RTCPeerConnection(RTC_CONFIG);
+          state.pc = pc;
+
+          pc.onicecandidate = (e) => {
+            if (e.candidate) sendSignal({ type: 'signal:ice', targetKey, candidate: e.candidate.toJSON() });
+          };
+
+          pc.onconnectionstatechange = () => {
+            if (state.pc !== pc) return;
+            if (pc.connectionState === 'connected') {
+              setError(null);
+            } else if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+              setError('Direct P2P connection closed or blocked by network.');
+              teardownPeerConnection(true);
+            } else if (pc.connectionState === 'disconnected') {
+              setError('Peer connection interrupted — attempting to recover...');
+            }
+          };
+
+          if (isInitiator) {
+            setupDataChannel(pc.createDataChannel('beamdrop-p2p', { ordered: true }));
+          } else {
+            pc.ondatachannel = (e) => setupDataChannel(e.channel);
+          }
+          return pc;
+        }
+
+        async function flushPendingIce(pc) {
+          const queue = state.pendingIce;
+          state.pendingIce = [];
+          for (const c of queue) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch {}
+          }
+        }
+
+        async function acceptIncomingRequestInternal(req) {
+          if (!state.ecdh) return;
+          try {
+            state.incomingRequest = null;
+            state.connectionState = 'negotiating';
+            state.remotePeer = req.from;
+            state.aesKey = await deriveSharedAesKey(state.ecdh.keyPair.privateKey, req.ecdhPublicKeyJwk);
+            state.safetyCode = await computeSafetyFingerprint(state.ecdh.publicKeyJwk, req.ecdhPublicKeyJwk);
+            createPeerConnection(req.from.key, false);
+            renderAll();
+            sendSignal({
+              type: 'signal:connect_response',
+              targetKey: req.from.key,
+              accepted: true,
+              ecdhPublicKeyJwk: state.ecdh.publicKeyJwk,
+            });
+          } catch {
+            setError('Failed to establish encrypted handshake.');
+            teardownPeerConnection(true);
+          }
+        }
+
+        async function handleSignalMessage(msg) {
+          if (msg.type === 'peer:registered') {
+            state.myKey = msg.peer.key;
+            renderStatus();
+            renderTransferSurface();
+          } else if (msg.type === 'peer:key_rotated') {
+            state.myKey = msg.key;
+            renderStatus();
+            renderTransferSurface();
+          } else if (msg.type === 'peer:lookup_result') {
+            state.lookupState = {
+              loading: false,
+              searched: true,
+              query: msg.query,
+              found: msg.found,
+              isSelf: Boolean(msg.isSelf),
+              peer: msg.peer || null,
+            };
+            renderLookup();
+          } else if (msg.type === 'signal:incoming_request') {
+            const req = { from: msg.from, ecdhPublicKeyJwk: msg.ecdhPublicKeyJwk, receivedAt: Date.now() };
+            if (state.autoAccept && !state.remotePeer) await acceptIncomingRequestInternal(req);
+            else {
+              state.incomingRequest = req;
+              renderIncomingRequest();
+            }
+          } else if (msg.type === 'signal:connect_response') {
+            if (!msg.accepted || !msg.ecdhPublicKeyJwk || !state.ecdh) {
+              setError(msg.reason || 'Connection declined by the other device.');
+              teardownPeerConnection(true);
+              return;
+            }
+            state.connectionState = 'negotiating';
+            state.remotePeer = msg.from;
+            state.aesKey = await deriveSharedAesKey(state.ecdh.keyPair.privateKey, msg.ecdhPublicKeyJwk);
+            state.safetyCode = await computeSafetyFingerprint(state.ecdh.publicKeyJwk, msg.ecdhPublicKeyJwk);
+            const pc = createPeerConnection(msg.from.key, true);
+            renderAll();
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            sendSignal({ type: 'signal:offer', targetKey: msg.from.key, sdp: offer });
+          } else if (msg.type === 'signal:offer') {
+            if (!state.pc) return;
+            await state.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            await flushPendingIce(state.pc);
+            const answer = await state.pc.createAnswer();
+            await state.pc.setLocalDescription(answer);
+            sendSignal({ type: 'signal:answer', targetKey: msg.fromKey, sdp: answer });
+          } else if (msg.type === 'signal:answer') {
+            if (!state.pc) return;
+            await state.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            await flushPendingIce(state.pc);
+          } else if (msg.type === 'signal:ice') {
+            if (!state.pc) return;
+            if (state.pc.remoteDescription) {
+              try { await state.pc.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch {}
+            } else {
+              state.pendingIce.push(msg.candidate);
+            }
+          } else if (msg.type === 'signal:peer_disconnected') {
+            setError('The connected device ended the session.');
+            teardownPeerConnection(true);
+          } else if (msg.type === 'error') {
+            setError(msg.message);
+            if (state.connectionState === 'requesting') {
+              state.connectionState = 'ready';
+              renderAll();
+            }
+          }
+        }
+
+        function startServerlessSignaling() {
+          if (state.mqtt) return;
+          if (state.connectionState !== 'connected') {
+            state.connectionState = 'connecting_ws';
+            renderStatus();
+          }
+          const mqtt = new ServerlessMqttSignalClient(
+            state.displayName,
+            state.deviceName,
+            state.deviceType,
+            (msg) => void handleSignalMessage(msg),
+            () => {
+              if (state.connectionState !== 'connected') state.connectionState = 'ready';
+              setError(null);
+              renderStatus();
+            },
+            () => {
+              state.connectionState = 'disconnected';
+              setError('Unable to reach signaling relay. Check internet connection.');
+              renderStatus();
+            }
+          );
+          state.mqtt = mqtt;
+          mqtt.connect(0);
+        }
+
+        async function initSignaling() {
+          if (!state.ecdh) state.ecdh = await generateSessionKeyPair();
+
+          const host = window.location.hostname.toLowerCase();
+          const isStaticHost =
+            window.location.protocol === 'file:' ||
+            host.endsWith('.vercel.app') ||
+            host.endsWith('.github.io') ||
+            host.endsWith('.netlify.app') ||
+            host.endsWith('.pages.dev') ||
+            host.endsWith('.surge.sh');
+
+          if (isStaticHost) {
+            startServerlessSignaling();
+            return;
+          }
+
+          let pingTimer = null;
+          let wsOpened = false;
+          const wsUrl = `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/ws`;
+          const ws = new WebSocket(wsUrl);
+          state.ws = ws;
+
+          const fallbackTimer = window.setTimeout(() => {
+            if (!wsOpened && !state.mqtt) {
+              try { ws.close(); } catch {}
+              state.ws = null;
+              startServerlessSignaling();
+            }
+          }, 3500);
+
+          ws.onopen = () => {
+            wsOpened = true;
+            window.clearTimeout(fallbackTimer);
+            if (state.connectionState !== 'connected') state.connectionState = 'ready';
+            setError(null);
+            renderStatus();
+            ws.send(JSON.stringify({
+              type: 'peer:register',
+              displayName: state.displayName,
+              deviceName: state.deviceName,
+              deviceType: state.deviceType,
+            }));
+            pingTimer = window.setInterval(() => {
+              if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'ping' }));
+            }, 20000);
+          };
+
+          ws.onmessage = async (ev) => {
+            try { await handleSignalMessage(JSON.parse(ev.data)); } catch {}
+          };
+
+          ws.onclose = () => {
+            window.clearTimeout(fallbackTimer);
+            if (pingTimer !== null) {
+              window.clearInterval(pingTimer);
+              pingTimer = null;
+            }
+            if (!wsOpened) {
+              state.ws = null;
+              startServerlessSignaling();
+              return;
+            }
+            if (state.connectionState !== 'connected') state.connectionState = 'disconnected';
+            renderStatus();
+            window.setTimeout(initSignaling, 2000);
+          };
+        }
+
+        // =========================================================================
+        // 9. File & Folder Streaming + Pause/Cancel/ZIP
+        // =========================================================================
+        async function connectToPeer(peer) {
+          if (!state.ecdh) state.ecdh = await generateSessionKeyPair();
+          setError(null);
+          state.connectionState = 'requesting';
+          renderAll();
+          sendSignal({
+            type: 'signal:connect_request',
+            targetKey: peer.key,
+            ecdhPublicKeyJwk: state.ecdh.publicKeyJwk,
+          });
+        }
+
+        function disconnectPeer() {
+          if (state.remotePeer) sendSignal({ type: 'signal:disconnect', targetKey: state.remotePeer.key });
+          teardownPeerConnection(true);
+        }
+
+        function waitIfPaused() {
+          if (!state.isPaused) return Promise.resolve();
+          return new Promise((resolve) => { state.resumeResolver = resolve; });
+        }
+
+        function waitForBufferDrain(dc) {
+          if (dc.bufferedAmount <= BUFFER_HIGH_WATER) return Promise.resolve();
+          return new Promise((resolve, reject) => {
+            const onLow = () => { cleanup(); resolve(); };
+            const onClose = () => { cleanup(); reject(new Error('Data channel closed')); };
+            const cleanup = () => {
+              dc.removeEventListener('bufferedamountlow', onLow);
+              dc.removeEventListener('close', onClose);
+            };
+            dc.addEventListener('bufferedamountlow', onLow);
+            dc.addEventListener('close', onClose);
+          });
+        }
+
+        async function processOutgoingQueue() {
+          if (state.isSending) return;
+          state.isSending = true;
+          try {
+            while (state.outgoingQueue.length > 0) {
+              const entry = state.outgoingQueue.shift();
+              if (!entry) continue;
+              const { item, file } = entry;
+              const dc = state.dc;
+              const aesKey = state.aesKey;
+
+              if (!dc || dc.readyState !== 'open' || !aesKey) {
+                state.outgoingFiles = state.outgoingFiles.map((f) =>
+                  f.id === item.id ? { ...f, status: 'failed', error: 'Connection closed before transfer started.' } : f
+                );
+                renderQueue();
+                continue;
+              }
+              if (state.cancelledIds.has(item.id)) continue;
+
+              state.outgoingFiles = state.outgoingFiles.map((f) => (f.id === item.id ? { ...f, status: 'transferring' } : f));
+              renderQueue();
+
+              dc.send(await encryptJsonControl(aesKey, {
+                type: 'file:start',
+                fileId: item.id,
+                index: item.index,
+                name: item.name,
+                relativePath: item.relativePath,
+                size: item.size,
+                mimeType: item.mimeType,
+                lastModified: item.lastModified,
+              }));
+
+              let offset = 0;
+              let chunkIndex = 0;
+              let lastUi = performance.now();
+              let lastSampleTime = lastUi;
+              let lastSampleBytes = 0;
+              let speed = 0;
+              let cancelled = false;
+
+              try {
+                while (offset < file.size) {
+                  if (state.cancelledIds.has(item.id)) { cancelled = true; break; }
+                  if (state.isPaused) {
+                    state.outgoingFiles = state.outgoingFiles.map((f) => (f.id === item.id ? { ...f, status: 'paused' } : f));
+                    renderQueue();
+                    await waitIfPaused();
+                    if (state.cancelledIds.has(item.id)) { cancelled = true; break; }
+                    state.outgoingFiles = state.outgoingFiles.map((f) => (f.id === item.id ? { ...f, status: 'transferring' } : f));
+                    renderQueue();
+                  }
+                  if (dc.readyState !== 'open') throw new Error('Data channel closed');
+                  if (dc.bufferedAmount > BUFFER_HIGH_WATER) await waitForBufferDrain(dc);
+
+                  const end = Math.min(offset + CHUNK_SIZE, file.size);
+                  const sliceBuf = await file.slice(offset, end).arrayBuffer();
+                  const iv = buildChunkIv(item.index, chunkIndex);
+                  const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, sliceBuf);
+
+                  const frame = new Uint8Array(20 + cipherBuf.byteLength);
+                  const dv = new DataView(frame.buffer);
+                  dv.setUint32(0, item.index, false);
+                  dv.setUint32(4, chunkIndex, false);
+                  frame.set(iv, 8);
+                  frame.set(new Uint8Array(cipherBuf), 20);
+                  dc.send(frame.buffer);
+
+                  offset = end;
+                  chunkIndex += 1;
+
+                  const now = performance.now();
+                  const dt = now - lastSampleTime;
+                  if (dt >= 250) {
+                    const inst = ((offset - lastSampleBytes) / dt) * 1000;
+                    speed = speed === 0 ? inst : speed * 0.65 + inst * 0.35;
+                    lastSampleTime = now;
+                    lastSampleBytes = offset;
+                  }
+                  if (now - lastUi >= 120 || offset >= file.size) {
+                    lastUi = now;
+                    const rem = Math.max(0, file.size - offset);
+                    const eta = speed > 0 ? rem / speed : null;
+                    state.outgoingFiles = state.outgoingFiles.map((f) =>
+                      f.id === item.id ? { ...f, transferredBytes: offset, speedBps: speed, etaSeconds: eta } : f
+                    );
+                    renderQueue();
+                  }
+                }
+
+                if (cancelled) {
+                  if (dc.readyState === 'open') {
+                    dc.send(await encryptJsonControl(aesKey, { type: 'file:cancel', fileId: item.id }));
+                  }
+                  state.outgoingFiles = state.outgoingFiles.map((f) => (f.id === item.id ? { ...f, status: 'cancelled' } : f));
+                } else {
+                  dc.send(await encryptJsonControl(aesKey, { type: 'file:end', fileId: item.id, totalChunks: chunkIndex }));
+                  state.outgoingFiles = state.outgoingFiles.map((f) =>
+                    f.id === item.id ? { ...f, transferredBytes: file.size, speedBps: speed, etaSeconds: 0, status: 'completed' } : f
+                  );
+                }
+              } catch (err) {
+                state.outgoingFiles = state.outgoingFiles.map((f) =>
+                  f.id === item.id ? { ...f, status: 'failed', error: err instanceof Error ? err.message : 'Transfer interrupted' } : f
+                );
+              }
+              renderQueue();
+            }
+          } finally {
+            state.isSending = false;
+          }
+        }
+
+        function enqueueFiles(sources) {
+          if (!sources || sources.length === 0) return;
+          const entries = sources.map(({ file, relativePath }) => {
+            const index = state.fileIndexCounter++;
+            const id = `out-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`;
+            return {
+              file,
+              item: {
+                id,
+                index,
+                name: file.name,
+                relativePath: relativePath || file.name,
+                size: file.size,
+                mimeType: file.type || 'application/octet-stream',
+                lastModified: file.lastModified || Date.now(),
+                transferredBytes: 0,
+                speedBps: 0,
+                etaSeconds: null,
+                status: 'queued',
+              },
+            };
+          });
+          state.outgoingQueue.push(...entries);
+          state.outgoingFiles = [...entries.map((e) => e.item), ...state.outgoingFiles];
+          renderQueue();
+          void processOutgoingQueue();
+        }
+
+        function togglePause() {
+          state.isPaused = !state.isPaused;
+          if (!state.isPaused && state.resumeResolver) {
+            state.resumeResolver();
+            state.resumeResolver = null;
+          }
+          renderQueue();
+        }
+
+        function cancelOutgoingFile(fileId) {
+          if (!fileId) return;
+          state.cancelledIds.add(fileId);
+          if (state.isPaused && state.resumeResolver) {
+            state.isPaused = false;
+            state.resumeResolver();
+            state.resumeResolver = null;
+          }
+          state.outgoingFiles = state.outgoingFiles.map((f) =>
+            f.id === fileId && (f.status === 'queued' || f.status === 'paused') ? { ...f, status: 'cancelled' } : f
+          );
+          renderQueue();
+        }
+
+        async function downloadIncomingAsZip() {
+          const items = Array.from(state.completedBlobs.values());
+          if (items.length === 0) return;
+          const zipEntries = [];
+          for (const entry of items) {
+            const buf = new Uint8Array(await entry.blob.arrayBuffer());
+            zipEntries.push({ path: entry.relativePath || entry.name, bytes: buf });
+          }
+          const zipBlob = buildStoreZipBlob(zipEntries);
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `BeamDrop-Files-${new Date().toISOString().slice(0, 10)}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        function clearCompleted() {
+          state.outgoingFiles = state.outgoingFiles.filter((f) => f.status === 'queued' || f.status === 'transferring' || f.status === 'paused');
+          state.incomingFiles = state.incomingFiles.filter((f) => f.status === 'transferring');
+          renderQueue();
+        }
+
+        async function readEntryRecursively(entry, prefix = '') {
+          if (entry.isFile) {
+            return new Promise((resolve) => {
+              entry.file(
+                (file) => resolve([{ file, relativePath: prefix ? `${prefix}/${file.name}` : file.name }]),
+                () => resolve([])
+              );
+            });
+          }
+          if (entry.isDirectory) {
+            const reader = entry.createReader();
+            const all = [];
+            const nextBatch = () => new Promise((resolve) => reader.readEntries(resolve, () => resolve([])));
+            let batch = await nextBatch();
+            while (batch.length > 0) {
+              all.push(...batch);
+              batch = await nextBatch();
+            }
+            const nextPrefix = prefix ? `${prefix}/${entry.name}` : entry.name;
+            const nested = await Promise.all(all.map((child) => readEntryRecursively(child, nextPrefix)));
+            return nested.flat();
+          }
+          return [];
+        }
+
+        async function extractDroppedFiles(dataTransfer) {
+          const items = Array.from(dataTransfer.items || []);
+          const entries = items
+            .map((i) => (typeof i.webkitGetAsEntry === 'function' ? i.webkitGetAsEntry() : null))
+            .filter(Boolean);
+          if (entries.length > 0) {
+            const nested = await Promise.all(entries.map((e) => readEntryRecursively(e)));
+            return nested.flat();
+          }
+          return Array.from(dataTransfer.files || []).map((file) => ({
+            file,
+            relativePath: file.webkitRelativePath || file.name,
+          }));
+        }
+
+        // =========================================================================
+        // 10. UI Event Bindings, Modal & Downloads
+        // =========================================================================
+        document.getElementById('btn-dismiss-error').addEventListener('click', () => setError(null));
+
+        el.btnCopyKey.addEventListener('click', async () => {
+          if (!state.myKey) return;
+          try {
+            await navigator.clipboard.writeText(state.myKey);
+            el.copyKeyLabel.textContent = 'Copied';
+            window.setTimeout(() => { el.copyKeyLabel.textContent = 'Copy'; }, 1800);
+          } catch {}
+        });
+
+        el.btnRotateKey.addEventListener('click', async () => {
+          state.ecdh = await generateSessionKeyPair();
+          sendSignal({ type: 'peer:rotate_key' });
+        });
+
+        el.profileForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cleanName = el.displayNameInput.value.trim() || 'My Device';
+          const cleanDevice = el.deviceNameInput.value.trim() || detected.deviceName;
+          state.displayName = cleanName;
+          state.deviceName = cleanDevice;
+          try {
+            localStorage.setItem('beamdrop_display_name', cleanName);
+            localStorage.setItem('beamdrop_device_name', cleanDevice);
+          } catch {}
+          sendSignal({
+            type: 'peer:update_profile',
+            displayName: cleanName,
+            deviceName: cleanDevice,
+            deviceType: state.deviceType,
+          });
+          el.profileSaveLabel.textContent = 'Saved';
+          window.setTimeout(() => { el.profileSaveLabel.textContent = 'Update Identity'; }, 1800);
+        });
+
+        el.autoAcceptCheckbox.addEventListener('change', (e) => {
+          state.autoAccept = e.target.checked;
+        });
+
+        el.searchKeyInput.addEventListener('input', (e) => {
+          e.target.value = normalizeKeyInput(e.target.value);
+          renderLookup();
+        });
+
+        el.searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = el.searchKeyInput.value.trim();
+          if (!q) return;
+          state.lookupState = { loading: true, searched: false, query: q, found: false, isSelf: false, peer: null };
+          renderLookup();
+          sendSignal({ type: 'peer:lookup', targetKey: q });
+        });
+
+        el.btnAcceptRequest.addEventListener('click', () => {
+          if (state.incomingRequest) void acceptIncomingRequestInternal(state.incomingRequest);
+        });
+
+        el.btnDeclineRequest.addEventListener('click', () => {
+          if (!state.incomingRequest) return;
+          sendSignal({
+            type: 'signal:connect_response',
+            targetKey: state.incomingRequest.from.key,
+            accepted: false,
+            reason: 'Connection request declined.',
+          });
+          state.incomingRequest = null;
+          renderIncomingRequest();
+        });
+
+        el.btnSendFiles.addEventListener('click', () => el.filePickerInput.click());
+        el.btnSendFolder.addEventListener('click', () => el.folderPickerInput.click());
+
+        function onFileInputChange(e) {
+          const files = Array.from(e.target.files || []);
+          if (files.length > 0) {
+            enqueueFiles(files.map((file) => ({ file, relativePath: file.webkitRelativePath || file.name })));
+          }
+          e.target.value = '';
+        }
+        el.filePickerInput.addEventListener('change', onFileInputChange);
+        el.folderPickerInput.addEventListener('change', onFileInputChange);
+
+        el.dropzoneOuter.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          renderTransferSurface(true);
+        });
+        el.dropzoneOuter.addEventListener('dragleave', () => renderTransferSurface(false));
+        el.dropzoneOuter.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          renderTransferSurface(false);
+          if (state.connectionState !== 'connected') {
+            setError('Connect to a device first before dropping files.');
+            return;
+          }
+          const extracted = await extractDroppedFiles(e.dataTransfer);
+          if (extracted.length > 0) enqueueFiles(extracted);
+        });
+
+        function triggerApkZipDownload() {
+          const blob = buildAndroidApkProjectZip(window.location.origin);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'BeamDrop-Android-APK-Source.zip';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        async function triggerSingleHtmlDownload() {
+          try {
+            const res = await fetch('/api/download-single-html');
+            const ct = res.headers.get('content-type') || '';
+            if (res.ok && ct.includes('text/html')) {
+              const blob = await res.blob();
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'index.html';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+              return;
+            }
+          } catch {}
+          try {
+            if (window.location.protocol !== 'file:') {
+              const res = await fetch(window.location.pathname || '/index.html');
+              const ct = res.headers.get('content-type') || '';
+              if (res.ok && ct.includes('text/html')) {
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+                return;
+              }
+            }
+          } catch {}
+          const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        document.getElementById('btn-download-apk-zip-banner').addEventListener('click', triggerApkZipDownload);
+        document.getElementById('btn-download-apk-zip-modal').addEventListener('click', triggerApkZipDownload);
+        document.getElementById('btn-download-html-banner').addEventListener('click', triggerSingleHtmlDownload);
+        document.getElementById('btn-download-html-modal').addEventListener('click', triggerSingleHtmlDownload);
+
+        function renderPwaInstallUi() {
+          const isStandalone =
+            window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+          if (isStandalone) el.modalInstalledBadge.classList.remove('hidden');
+
+          if (state.deferredInstallPrompt && !isStandalone) {
+            el.btnBannerPwaInstall.classList.remove('hidden');
+            el.modalPwaBody.innerHTML = `
+              <p class="text-xs leading-relaxed text-slate-600">
+                Install BeamDrop directly to your Android or desktop home screen with full-screen app mode and no Play Store needed.
+              </p>
+              <button id="btn-modal-pwa-install" type="button" class="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer">
+                Install BeamDrop Now
+              </button>
+            `;
+            document.getElementById('btn-modal-pwa-install')?.addEventListener('click', async () => {
+              state.deferredInstallPrompt.prompt();
+              await state.deferredInstallPrompt.userChoice;
+              state.deferredInstallPrompt = null;
+              renderPwaInstallUi();
+            });
+          } else if (isIOS) {
+            el.modalPwaBody.innerHTML = `
+              <ol class="space-y-1.5 text-xs text-slate-600">
+                <li>1. Tap the <strong class="text-slate-900">Share</strong> button in Safari.</li>
+                <li>2. Scroll down and tap <strong class="text-slate-900">Add to Home Screen</strong>.</li>
+                <li>3. Tap <strong class="text-slate-900">Add</strong> to launch BeamDrop like a native app.</li>
+              </ol>
+            `;
+          } else {
+            el.modalPwaBody.innerHTML = `
+              <ol class="space-y-1.5 text-xs text-slate-600">
+                <li>1. Open your Android Chrome or Edge menu (<strong class="text-slate-900">⋮</strong>).</li>
+                <li>2. Tap <strong class="text-slate-900">Install app</strong> or <strong class="text-slate-900">Add to Home screen</strong>.</li>
+                <li>3. Android automatically generates an installable WebAPK on your phone.</li>
+              </ol>
+            `;
+          }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          renderPwaInstallUi();
+        });
+
+        el.btnBannerPwaInstall.addEventListener('click', async () => {
+          if (!state.deferredInstallPrompt) return;
+          state.deferredInstallPrompt.prompt();
+          await state.deferredInstallPrompt.userChoice;
+          state.deferredInstallPrompt = null;
+          el.btnBannerPwaInstall.classList.add('hidden');
+          renderPwaInstallUi();
+        });
+
+        document.getElementById('btn-open-get-app').addEventListener('click', () => {
+          renderPwaInstallUi();
+          el.getAppModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-modal-x').addEventListener('click', () => el.getAppModal.classList.add('hidden'));
+        document.getElementById('btn-close-modal-footer').addEventListener('click', () => el.getAppModal.classList.add('hidden'));
+
+        function updateOnlineStatus() {
+          el.offlineIndicator.classList.toggle('hidden', navigator.onLine);
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        window.addEventListener('beforeunload', () => {
+          try { state.mqtt?.close(); } catch {}
+          try { state.ws?.close(); } catch {}
+        });
+
+        // Boot Application
+        renderAll();
+        renderPwaInstallUi();
+        void initSignaling();
+      })();
+    </script>
+  </body>
+</html>
